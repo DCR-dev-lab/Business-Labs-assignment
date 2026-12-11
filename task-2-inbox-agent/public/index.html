@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inbox Agent — AI Tech Consultant</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --pill-bg: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; }
+    .status-bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 0.85rem; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      background: var(--pill-bg);
+      color: var(--primary);
+    }
+    .badge.ok { background: #dcfce7; color: #166534; }
+    .badge.warn { background: #fef3c7; color: #92400e; }
+    .badge.err { background: #fee2e2; color: #991b1b; }
+    .container { max-width: 1180px; margin: 20px auto; padding: 0 20px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; align-items: center; }
+    button.btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    button.btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.btn.primary:hover { background: var(--primary-hover); }
+    button.btn.success { background: var(--success); color: #fff; border-color: var(--success); }
+    button.btn.warn { background: var(--warning); color: #fff; border-color: var(--warning); }
+    button.btn.danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    button.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 18px; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .email-item {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .email-item:hover, .email-item.selected { border-color: var(--primary); background: #f8faff; }
+    .email-subject { font-weight: 600; font-size: 0.94rem; margin-bottom: 4px; }
+    .email-meta { font-size: 0.8rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+    .field-label { font-size: 0.8rem; font-weight: 600; color: var(--muted); margin: 12px 0 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+    input[type="text"], input[type="email"], textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    textarea { min-height: 160px; resize: vertical; }
+    .citation-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+    .citation-box a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .alert-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      margin: 10px 0;
+    }
+    .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0; }
+    .progress-bar { background: var(--primary); height: 100%; transition: width 0.2s; }
+    .progress-bar.full { background: var(--success); }
+    .hidden { display: none; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>📬 Inbox Agent</span>
+      <span class="badge" id="prompt-version-badge">Prompt v1</span>
+    </div>
+    <div class="status-bar">
+      <span class="badge" id="task1-badge">Knowledge Brain: Checking...</span>
+      <span class="badge" id="counts-badge">0 emails</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="inbox">Inbox Review</button>
+      <button class="tab-btn" data-tab="followups">Follow-Ups (<span id="followup-count">0</span>)</button>
+      <button class="tab-btn" data-tab="gates">Auto-Send Gates</button>
+      <button class="tab-btn" data-tab="learning">Learning History</button>
+    </div>
+
+    <div id="tab-inbox">
+      <div class="toolbar">
+        <button class="btn primary" onclick="toggleNewEmailModal()">+ New Customer Email</button>
+        <button class="btn" onclick="seedSamples()">Load Sample Emails</button>
+        <button class="btn" onclick="refreshAll()">Refresh</button>
+      </div>
+
+      <div id="new-email-form" class="card hidden" style="margin-bottom: 16px;">
+        <h3 style="margin-top:0">Simulate Incoming Customer Email</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <input type="text" id="new-name" placeholder="Customer Name (e.g. Sarah Jenkins)" />
+          <input type="email" id="new-email" placeholder="Customer Email (e.g. sarah@example.com)" />
+        </div>
+        <div style="margin-top:10px;">
+          <input type="text" id="new-subject" placeholder="Subject" />
+        </div>
+        <div style="margin-top:10px;">
+          <textarea id="new-body" style="min-height:90px" placeholder="Email message..."></textarea>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:8px;">
+          <button class="btn primary" onclick="submitNewEmail()">Add &amp; Draft Reply</button>
+          <button class="btn" onclick="toggleNewEmailModal()">Cancel</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div style="font-weight:700; margin-bottom:10px;">Customer Messages</div>
+          <div id="email-list">No emails yet. Click "Load Sample Emails" or add one above.</div>
+        </div>
+        <div class="card" id="detail-panel">
+          <div style="color:var(--muted)">Select an email on the left to review its classification, Knowledge Brain sources, and draft reply.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-followups" class="card hidden">
+      <h3 style="margin-top:0">Customers Needing Follow-Up</h3>
+      <div id="followups-list">Loading...</div>
+    </div>
+
+    <div id="tab-gates" class="card hidden">
+      <h3 style="margin-top:0">20-in-a-Row Auto-Send Safety Gates</h3>
+      <p style="color:var(--muted); margin-top:0">Auto-send unlocks for a category only after 20 consecutive drafts are sent unchanged. Any edit or rewrite immediately resets the streak and revokes auto-send.</p>
+      <div id="gates-list" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:12px;"></div>
+    </div>
+
+    <div id="tab-learning" class="card hidden">
+      <h3 style="margin-top:0">Versioned Learning Rules (Undoable)</h3>
+      <p style="color:var(--muted); margin-top:0">Every human edit or rewrite teaches the agent a new structured rule. You can undo any version in one click.</p>
+      <div id="learning-list">No learned rules yet.</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    let state = { emails: [], followups: [], gates: [], learning: [], selectedId: null, threshold: 20 };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["inbox", "followups", "gates", "learning"].forEach((t) => {
+          document.getElementById("tab-" + t).classList.toggle("hidden", t !== target);
+        });
+      });
+    });
+
+    function toggleNewEmailModal() {
+      document.getElementById("new-email-form").classList.toggle("hidden");
+    }
+
+    async function api(path, opts = {}) {
+      const headers = opts.body !== undefined
+        ? { "Content-Type": "application/json", ...(opts.headers || {}) }
+        : { ...(opts.headers || {}) };
+      const res = await fetch(path, {
+        ...opts,
+        headers,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || data.error || "Request failed");
+      return data;
+    }
+
+    async function refreshAll() {
+      try {
+        const [health, emailsRes, followupsRes, gatesRes, learningRes] = await Promise.all([
+          api("/health"),
+          api("/api/emails"),
+          api("/api/followups"),
+          api("/api/gates"),
+          api("/api/learning"),
+        ]);
+        state.emails = emailsRes.emails;
+        state.followups = followupsRes.followups;
+        state.gates = gatesRes.gates;
+        state.threshold = gatesRes.threshold;
+        state.learning = learningRes.versions;
+
+        const t1Badge = document.getElementById("task1-badge");
+        t1Badge.textContent = health.task1_status === "ok"
+          ? `Knowledge Brain: Connected (${health.task1_articles_indexed} articles)`
+          : "Knowledge Brain: Unreachable";
+        t1Badge.className = "badge " + (health.task1_status === "ok" ? "ok" : "err");
+
+        document.getElementById("prompt-version-badge").textContent = `Prompt v${health.prompt_version}`;
+        document.getElementById("counts-badge").textContent = `${health.total_emails} emails (${health.pending_review} pending)`;
+        document.getElementById("followup-count").textContent = state.followups.length;
+
+        renderEmailList();
+        renderDetail();
+        renderFollowups();
+        renderGates();
+        renderLearning();
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function statusBadge(status) {
+      if (status === "sent_unchanged" || status === "auto_sent") return `<span class="badge ok">${status}</span>`;
+      if (status === "edited" || status === "rewritten") return `<span class="badge warn">${status}</span>`;
+      return `<span class="badge">${status}</span>`;
+    }
+
+    function renderEmailList() {
+      const container = document.getElementById("email-list");
+      if (state.emails.length === 0) {
+        container.innerHTML = `<div style="color:var(--muted)">No emails yet.</div>`;
+        return;
+      }
+      container.innerHTML = state.emails.map((e) => `
+        <div class="email-item ${e.id === state.selectedId ? "selected" : ""}" onclick="selectEmail('${e.id}')">
+          <div class="email-subject">${escapeHtml(e.subject)}</div>
+          <div class="email-meta">
+            <span>${escapeHtml(e.from_name)}</span>
+            <span>${e.category ? `<span class="badge">${e.category}</span>` : ""} ${statusBadge(e.status)}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectEmail(id) {
+      state.selectedId = id;
+      renderEmailList();
+      renderDetail();
+    }
+
+    function renderDetail() {
+      const panel = document.getElementById("detail-panel");
+      const email = state.emails.find((e) => e.id === state.selectedId) || state.emails[0];
+      if (!email) {
+        panel.innerHTML = `<div style="color:var(--muted)">No email selected.</div>`;
+        return;
+      }
+      state.selectedId = email.id;
+
+      const gate = state.gates.find((g) => g.category === email.category);
+      const sourcesHtml = (email.sources || []).map((s) => `
+        <div style="margin-bottom:6px;">
+          <a href="${escapeHtml(s.url)}" target="_blank" rel="noreferrer">${escapeHtml(s.title)}</a>
+          <div style="color:var(--muted); font-size:0.82rem;">${escapeHtml(s.snippet)}</div>
+        </div>
+      `).join("");
+
+      const escalationHtml = email.task1_confident === false ? `
+        <div class="alert-box">
+          <strong>Knowledge Brain Escalation:</strong> Task 1 did not have a verified answer and created human-expert ticket <strong>${escapeHtml(email.escalation_ticket_id || "pending")}</strong>. Please verify before sending.
+        </div>` : "";
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+          <div>
+            <h3 style="margin:0">${escapeHtml(email.subject)}</h3>
+            <div style="color:var(--muted); font-size:0.86rem;">From: ${escapeHtml(email.from_name)} &lt;${escapeHtml(email.from_email)}&gt;</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            ${email.category ? `<span class="badge">${email.category}</span>` : ""}
+            ${email.draft_confidence != null ? `<span class="badge ok">Confidence: ${Math.round(email.draft_confidence * 100)}%</span>` : ""}
+            ${gate ? `<span class="badge">Auto-Send Streak: ${gate.consecutive_unedited}/${state.threshold}</span>` : ""}
+            ${statusBadge(email.status)}
+          </div>
+        </div>
+
+        <div class="field-label">Customer Message</div>
+        <div class="citation-box" style="white-space:pre-wrap;">${escapeHtml(email.body)}</div>
+
+        ${escalationHtml}
+
+        ${email.sources && email.sources.length > 0 ? `
+          <div class="field-label">Knowledge Brain Sources</div>
+          <div class="citation-box">${sourcesHtml}</div>
+        ` : ""}
+
+        ${email.status === "new" ? `
+          <div style="margin-top:16px;">
+            <button class="btn primary" onclick="processEmail('${email.id}')">Classify &amp; Draft Reply</button>
+          </div>
+        ` : `
+          <div class="field-label">Draft Subject</div>
+          <input type="text" id="draft-subject" value="${escapeHtml(email.final_subject || email.draft_subject || "")}" />
+          <div class="field-label">Draft Reply (Prompt v${email.prompt_version})</div>
+          <textarea id="draft-body">${escapeHtml(email.final_body || email.draft_body || "")}</textarea>
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn success" onclick="sendAction('${email.id}', 'send_unchanged')">✓ Send Unchanged</button>
+            <button class="btn warn" onclick="sendAction('${email.id}', 'edit')">✎ Save Edit &amp; Learn</button>
+            <button class="btn danger" onclick="sendAction('${email.id}', 'rewrite')">↻ Rewrite &amp; Learn</button>
+            <button class="btn" onclick="processEmail('${email.id}')">Regenerate Draft</button>
+          </div>
+        `}
+      `;
+    }
+
+    async function submitNewEmail() {
+      try {
+        const res = await api("/api/emails/ingest", {
+          method: "POST",
+          body: JSON.stringify({
+            from_name: document.getElementById("new-name").value.trim() || "Customer",
+            from_email: document.getElementById("new-email").value.trim() || "customer@example.com",
+            subject: document.getElementById("new-subject").value.trim(),
+            body: document.getElementById("new-body").value.trim(),
+          }),
+        });
+        toggleNewEmailModal();
+        state.selectedId = res.email.id;
+        await processEmail(res.email.id);
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    }
+
+    async function seedSamples() {
+      try {
+        const res = await api("/api/emails/seed-sample", { method: "POST" });
+        showToast(`Loaded ${res.count} sample emails`);
+        await refreshAll();
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    }
+
+    async function processEmail(id) {
+      try {
+        showToast("Querying Knowledge Brain & drafting reply...");
+        await api(`/api/emails/${id}/process`, { method: "POST" });
+        showToast("Draft ready for review");
+        await refreshAll();
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    }
+
+    async function sendAction(id, action) {
+      try {
+        const final_subject = document.getElementById("draft-subject").value;
+        const final_body = document.getElementById("draft-body").value;
+        const res = await api(`/api/emails/${id}/action`, {
+          method: "POST",
+          body: JSON.stringify({ action, final_subject, final_body }),
+        });
+        if (res.learnedVersion) {
+          showToast(`Sent & learned rule v${res.learnedVersion.version}: ${res.learnedVersion.edit_summary}`);
+        } else {
+          showToast(`Marked as ${action} (streak: ${res.gate.consecutive_unedited}/${state.threshold})`);
+        }
+        await refreshAll();
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    }
+
+    function renderFollowups() {
+      const el = document.getElementById("followups-list");
+      if (state.followups.length === 0) {
+        el.innerHTML = `<div style="color:var(--muted)">All follow-ups are resolved.</div>`;
+        return;
+      }
+      el.innerHTML = state.followups.map((e) => `
+        <div class="email-item" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <div class="email-subject">${escapeHtml(e.subject)} — ${escapeHtml(e.from_name)}</div>
+            <div style="font-size:0.84rem; color:var(--muted);">${escapeHtml(e.follow_up_reason || "Needs follow-up")}</div>
+          </div>
+          <button class="btn success" onclick="resolveFollowup('${e.id}')">Mark Resolved</button>
+        </div>
+      `).join("");
+    }
+
+    async function resolveFollowup(id) {
+      await api(`/api/followups/${id}/resolve`, { method: "POST" });
+      showToast("Follow-up resolved");
+      await refreshAll();
+    }
+
+    function renderGates() {
+      const el = document.getElementById("gates-list");
+      el.innerHTML = state.gates.map((g) => {
+        const pct = Math.min(100, Math.round((g.consecutive_unedited / state.threshold) * 100));
+        return `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="text-transform:capitalize;">${g.category.replace("_", " ")}</strong>
+              ${g.auto_send_enabled ? `<span class="badge ok">AUTO-SEND ON</span>` : `<span class="badge">Manual Review</span>`}
+            </div>
+            <div class="progress-wrap"><div class="progress-bar ${g.auto_send_enabled ? "full" : ""}" style="width:${pct}%"></div></div>
+            <div style="font-size:0.84rem; color:var(--muted);">
+              Streak: <strong>${g.consecutive_unedited} / ${state.threshold}</strong> unedited<br/>
+              Unchanged: ${g.total_sent_unchanged} · Edited: ${g.total_edited} · Rewritten: ${g.total_rewritten} · Auto-Sent: ${g.total_auto_sent}
+            </div>
+            ${g.revoked_reason ? `<div class="alert-box" style="margin-bottom:0">${escapeHtml(g.revoked_reason)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderLearning() {
+      const el = document.getElementById("learning-list");
+      if (state.learning.length === 0) {
+        el.innerHTML = `<div style="color:var(--muted)">No learned rules yet. Edit or rewrite a draft to teach the agent.</div>`;
+        return;
+      }
+      el.innerHTML = state.learning.map((v) => `
+        <div class="email-item" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+          <div>
+            <div><strong>v${v.version}</strong> ${v.category ? `<span class="badge">${v.category}</span>` : `<span class="badge">global</span>`} ${v.active ? `<span class="badge ok">Active</span>` : `<span class="badge err">Rolled Back</span>`}</div>
+            <div style="margin-top:4px;">${escapeHtml(v.rule_text)}</div>
+            <div style="font-size:0.8rem; color:var(--muted);">${escapeHtml(v.edit_summary)} · ${v.created_at.slice(0, 10)}</div>
+          </div>
+          ${v.active ? `<button class="btn danger" onclick="rollbackVersion(${v.version})">Undo / Rollback</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    async function rollbackVersion(version) {
+      await api(`/api/learning/${version}/rollback`, { method: "POST" });
+      showToast(`Rolled back learning rule v${version}`);
+      await refreshAll();
+    }
+
+    refreshAll();
+  </script>
+</body>
+</html>
