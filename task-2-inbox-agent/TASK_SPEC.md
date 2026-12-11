@@ -19,4 +19,4 @@
    - Automatically revoke auto-send if quality drops.
 5. **Dataset & Evals:**
    - Write **50+ realistic customer emails** covering all categories.
-   - Run **20–30+ evals** comparing Claude models and before/after learning (quality, cost, speed).
+   - Run **20–30+ evals** comparing model tiers (e.g., `gemini-2.5-flash-lite` vs. `gemini-2.5-flash`, with Claude-ready adapter) and before/after learning (quality, cost, speed).

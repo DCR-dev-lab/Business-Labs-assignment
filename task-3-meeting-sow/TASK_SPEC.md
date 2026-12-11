@@ -15,4 +15,4 @@
    - Simple screen to review SOW, tasks/hours, clarifying questions, proposal, and follow-up diffs. Nothing reaches the client without human approval.
 3. **Transcripts & Evals:**
    - Include **3+ realistic client meeting transcripts** (including at least 1 follow-up meeting that changes the first).
-   - Run **20–30+ evals** comparing Claude models (quality, cost, speed).
+   - Run **20–30+ evals** comparing model tiers (e.g., `gemini-2.5-flash-lite` vs. `gemini-2.5-flash`, with Claude-ready adapter) on quality, cost, and speed.

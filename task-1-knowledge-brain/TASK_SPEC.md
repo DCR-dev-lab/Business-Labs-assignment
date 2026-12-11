@@ -14,7 +14,7 @@
    - Detect added, updated, and removed pages.
    - Only re-process what changed; removed articles must immediately stop appearing in answers.
 3. **Multimodal Image Understanding:**
-   - Download article screenshots, analyze them with Claude Vision in context of the article, and store image descriptions linked to the parent article.
+   - Download article screenshots, analyze them with Vision (`gemini-2.5-flash` via `LLM_PROVIDER=gemini`, or Claude Vision via adapter) in context of the article, and store image descriptions linked to the parent article.
 4. **Chatbot & Clean API:**
    - Grounded answers with article citations.
    - Honest "I don't know" when ungrounded → creates a human-expert escalation ticket.
@@ -22,4 +22,4 @@
 5. **Simple UI:**
    - Clean chat & escalation review screen for non-technical users.
 6. **Evals (20–30+ cases):**
-   - Compare Claude models (e.g., Haiku vs. Sonnet) on accuracy, cost, and latency.
+   - Compare models/tiers (e.g., `gemini-2.5-flash-lite` vs. `gemini-2.5-flash`) on accuracy, cost, and latency.

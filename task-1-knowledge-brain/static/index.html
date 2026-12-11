@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knowledge Brain — AI Tech Consultant</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5a6578;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --warn-bg: #fff7ed;
+      --warn-text: #9a3412;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 { margin: 0; font-size: 20px; }
+    .brand p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .stats {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .stat-pill {
+      background: #f1f5f9;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    main {
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 12px;
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary:hover { background: var(--primary-hover); }
+    button.primary:disabled { opacity: 0.6; cursor: wait; }
+    button.secondary {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn-text); }
+    .answer-text { margin: 12px 0; white-space: pre-wrap; font-size: 15px; }
+    .source-item {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .source-item a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    .source-item a:hover { text-decoration: underline; }
+    .img-note {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 6px 10px;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .ticket {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .ticket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Knowledge Brain</h1>
+      <p>Verified Brilliant Directories product answers &amp; expert memory</p>
+    </div>
+    <div class="stats">
+      <span class="stat-pill" id="stat-articles">Articles: —</span>
+      <span class="stat-pill" id="stat-images">Screenshots: —</span>
+      <span class="stat-pill" id="stat-sync">Last sync: —</span>
+      <button class="secondary" id="sync-btn" onclick="syncSample()">Sync 20 Articles</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-ask" onclick="switchTab('ask')">Ask Knowledge Brain</button>
+      <button class="tab-btn" id="tab-esc" onclick="switchTab('esc')">Expert Escalations</button>
+    </div>
+
+    <section id="panel-ask">
+      <div class="card">
+        <label for="question">Ask a product question</label>
+        <textarea id="question" placeholder="e.g., How do I configure Stripe recurring payments?"></textarea>
+        <label for="context">Optional context (email snippet or client requirement)</label>
+        <input type="text" id="context" placeholder="Optional context..." />
+        <button class="primary" id="ask-btn" onclick="askBrain()">Ask Knowledge Brain</button>
+      </div>
+
+      <div id="answer-card" class="card hidden">
+        <div id="answer-badge"></div>
+        <div id="answer-body" class="answer-text"></div>
+        <div id="answer-meta" style="font-size: 12px; color: var(--muted); margin-bottom: 8px;"></div>
+        <div id="answer-sources"></div>
+      </div>
+    </section>
+
+    <section id="panel-esc" class="hidden">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Human-Expert Escalation Queue</strong>
+          <div style="font-size:13px; color:var(--muted);">Answers you submit here are immediately learned by the Knowledge Brain.</div>
+        </div>
+        <button class="secondary" onclick="loadEscalations()">Refresh</button>
+      </div>
+      <div id="esc-list"></div>
+    </section>
+  </main>
+
+  <script>
+    async function refreshHealth() {
+      try {
+        const res = await fetch('/health');
+        const data = await res.json();
+        document.getElementById('stat-articles').textContent = `Articles: ${data.articles_indexed}`;
+        document.getElementById('stat-images').textContent = `Screenshots: ${data.images_indexed}`;
+        document.getElementById('stat-sync').textContent = data.last_sync
+          ? `Last sync: ${new Date(data.last_sync).toLocaleString()}`
+          : 'Last sync: Never';
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function switchTab(tab) {
+      document.getElementById('tab-ask').classList.toggle('active', tab === 'ask');
+      document.getElementById('tab-esc').classList.toggle('active', tab === 'esc');
+      document.getElementById('panel-ask').classList.toggle('hidden', tab !== 'ask');
+      document.getElementById('panel-esc').classList.toggle('hidden', tab !== 'esc');
+      if (tab === 'esc') loadEscalations();
+    }
+
+    async function askBrain() {
+      const q = document.getElementById('question').value.trim();
+      const ctx = document.getElementById('context').value.trim();
+      if (!q) return;
+
+      const btn = document.getElementById('ask-btn');
+      btn.disabled = true;
+      btn.textContent = 'Thinking...';
+      try {
+        const res = await fetch('/api/v1/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: q, context: ctx || null, top_k: 5 })
+        });
+        const data = await res.json();
+        const card = document.getElementById('answer-card');
+        card.classList.remove('hidden');
+
+        document.getElementById('answer-badge').innerHTML = data.confident
+          ? '<span class="badge ok">Verified Answer</span>'
+          : `<span class="badge warn">Escalated to Human Expert (${data.escalation_ticket_id})</span>`;
+
+        document.getElementById('answer-body').textContent = data.answer;
+        document.getElementById('answer-meta').textContent =
+          `Model: ${data.model_used} • Latency: ${data.latency_ms} ms • Cost: $${data.cost_usd.toFixed(4)}`;
+
+        const srcEl = document.getElementById('answer-sources');
+        if (data.sources && data.sources.length) {
+          srcEl.innerHTML = '<strong>Sources</strong>' + data.sources.map(s => `
+            <div class="source-item">
+              <a href="${s.url}" target="_blank" rel="noopener">${s.title}</a>
+              <div style="color:var(--muted);">${s.category || 'General'} ${s.folder ? '› ' + s.folder : ''}</div>
+              ${(s.image_notes || []).map(n => `<div class="img-note">Screenshot note: ${n}</div>`).join('')}
+            </div>
+          `).join('');
+        } else {
+          srcEl.innerHTML = '';
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Ask Knowledge Brain';
+      }
+    }
+
+    async function loadEscalations() {
+      const res = await fetch('/api/v1/escalations');
+      const items = await res.json();
+      const list = document.getElementById('esc-list');
+      if (!items.length) {
+        list.innerHTML = '<div class="card">No escalation tickets yet.</div>';
+        return;
+      }
+      list.innerHTML = items.map(t => `
+        <div class="ticket">
+          <div class="ticket-header">
+            <strong>${t.ticket_id}</strong>
+            <span class="badge ${t.status === 'resolved' ? 'ok' : 'warn'}">${t.status.toUpperCase()}</span>
+          </div>
+          <div style="margin-bottom:6px;"><strong>Question:</strong> ${t.question}</div>
+          ${t.context ? `<div style="font-size:13px; color:var(--muted); margin-bottom:8px;">Context: ${t.context}</div>` : ''}
+          ${t.status === 'resolved' ? `
+            <div style="background:#f8fafc; padding:10px; border-radius:8px; font-size:14px;">
+              <strong>Expert Answer (${t.expert_name}):</strong> ${t.expert_answer}
+            </div>
+          ` : `
+            <div style="margin-top:8px;">
+              <input type="text" id="exp-${t.ticket_id}" placeholder="Your name (e.g., Senior Consultant)" />
+              <textarea id="ans-${t.ticket_id}" placeholder="Write the verified answer to teach the Knowledge Brain..."></textarea>
+              <button class="primary" onclick="resolveTicket('${t.ticket_id}')">Resolve &amp; Index into Memory</button>
+            </div>
+          `}
+        </div>
+      `).join('');
+    }
+
+    async function resolveTicket(ticketId) {
+      const expert = document.getElementById(`exp-${ticketId}`).value.trim() || 'Senior Consultant';
+      const answer = document.getElementById(`ans-${ticketId}`).value.trim();
+      if (!answer) return;
+      await fetch(`/api/v1/escalations/${ticketId}/resolve`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ answer, expert_name: expert })
+      });
+      await loadEscalations();
+    }
+
+    async function syncSample() {
+      const btn = document.getElementById('sync-btn');
+      btn.disabled = true;
+      btn.textContent = 'Syncing...';
+      try {
+        await fetch('/api/v1/crawl/sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ limit: 20, analyze_images: true })
+        });
+        await refreshHealth();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Sync 20 Articles';
+      }
+    }
+
+    refreshHealth();
+  </script>
+</body>
+</html>

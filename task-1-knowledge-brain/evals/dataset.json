@@ -1,0 +1,202 @@
+[
+  {
+    "id": "eval_01",
+    "category": "payments",
+    "question": "How do I configure Stripe recurring payments?",
+    "expected_confident": true,
+    "expected_keywords": ["Finance", "Payment Settings", "Stripe"],
+    "article_title": "Setting Up Stripe Payment Gateway"
+  },
+  {
+    "id": "eval_02",
+    "category": "payments_paraphrase",
+    "question": "Where do I turn on subscription billing for Stripe?",
+    "expected_confident": true,
+    "expected_keywords": ["Enable Recurring", "Gateway Settings"],
+    "article_title": "Setting Up Stripe Payment Gateway"
+  },
+  {
+    "id": "eval_03",
+    "category": "search",
+    "question": "How can I change the default location search radius to 25 miles?",
+    "expected_confident": true,
+    "expected_keywords": ["Default Search Radius", "25 miles"],
+    "article_title": "Location Search Radius Settings"
+  },
+  {
+    "id": "eval_04",
+    "category": "search_paraphrase",
+    "question": "Can I adjust how far away directory results match when users search by city?",
+    "expected_confident": true,
+    "expected_keywords": ["Search Radius", "General Settings"],
+    "article_title": "Location Search Radius Settings"
+  },
+  {
+    "id": "eval_05",
+    "category": "members",
+    "question": "How do I approve new member signups manually before they go live?",
+    "expected_confident": true,
+    "expected_keywords": ["Membership Plans", "Manual Approval"],
+    "article_title": "Member Signup Approval Settings"
+  },
+  {
+    "id": "eval_06",
+    "category": "members_paraphrase",
+    "question": "Is there a way to vet new accounts before their profile is public?",
+    "expected_confident": true,
+    "expected_keywords": ["Manual Approval", "Membership"],
+    "article_title": "Member Signup Approval Settings"
+  },
+  {
+    "id": "eval_07",
+    "category": "seo",
+    "question": "Where do I edit meta title and description templates for member profiles?",
+    "expected_confident": true,
+    "expected_keywords": ["SEO Templates", "Profile"],
+    "article_title": "Customizing SEO Templates"
+  },
+  {
+    "id": "eval_08",
+    "category": "seo_paraphrase",
+    "question": "How do I customize Google search snippets for listing pages?",
+    "expected_confident": true,
+    "expected_keywords": ["SEO Templates", "meta"],
+    "article_title": "Customizing SEO Templates"
+  },
+  {
+    "id": "eval_09",
+    "category": "leads",
+    "question": "How does automatic lead matching assign inquiries to members?",
+    "expected_confident": true,
+    "expected_keywords": ["Lead Settings", "Auto-Match"],
+    "article_title": "Automatic Lead Matching"
+  },
+  {
+    "id": "eval_10",
+    "category": "leads_paraphrase",
+    "question": "Can the directory route incoming quote requests to matching businesses automatically?",
+    "expected_confident": true,
+    "expected_keywords": ["Auto-Match", "category"],
+    "article_title": "Automatic Lead Matching"
+  },
+  {
+    "id": "eval_11",
+    "category": "email",
+    "question": "How do I connect a custom SMTP server for outbound emails?",
+    "expected_confident": true,
+    "expected_keywords": ["Email Settings", "SMTP"],
+    "article_title": "Configuring Custom SMTP"
+  },
+  {
+    "id": "eval_12",
+    "category": "email_paraphrase",
+    "question": "Where do I enter my SendGrid or mailgun host and port?",
+    "expected_confident": true,
+    "expected_keywords": ["SMTP", "Email Settings"],
+    "article_title": "Configuring Custom SMTP"
+  },
+  {
+    "id": "eval_13",
+    "category": "design_vision",
+    "question": "Which button in the Design Settings screenshot opens the homepage hero editor?",
+    "expected_confident": true,
+    "expected_keywords": ["Homepage", "Hero Section"],
+    "article_title": "Editing Homepage Hero Section"
+  },
+  {
+    "id": "eval_14",
+    "category": "domains",
+    "question": "What DNS records are required to point a custom domain to Brilliant Directories?",
+    "expected_confident": true,
+    "expected_keywords": ["A record", "CNAME"],
+    "article_title": "Connecting a Custom Domain"
+  },
+  {
+    "id": "eval_15",
+    "category": "import",
+    "question": "How do I bulk import members from a CSV file?",
+    "expected_confident": true,
+    "expected_keywords": ["Import Members", "CSV"],
+    "article_title": "Bulk Importing Members via CSV"
+  },
+  {
+    "id": "eval_16",
+    "category": "api",
+    "question": "Where can I generate a REST API key for member integrations?",
+    "expected_confident": true,
+    "expected_keywords": ["Developer", "API Key"],
+    "article_title": "Generating API Keys"
+  },
+  {
+    "id": "eval_17",
+    "category": "coupons",
+    "question": "How do I create a 50% off promo code for annual memberships?",
+    "expected_confident": true,
+    "expected_keywords": ["Promo Codes", "discount"],
+    "article_title": "Creating Promo Codes"
+  },
+  {
+    "id": "eval_18",
+    "category": "reviews",
+    "question": "How do I moderate member reviews before they appear publicly?",
+    "expected_confident": true,
+    "expected_keywords": ["Reviews", "Moderation"],
+    "article_title": "Moderating Member Reviews"
+  },
+  {
+    "id": "eval_19",
+    "category": "ungrounded",
+    "question": "Does Brilliant Directories natively mine Bitcoin on member profile pages?",
+    "expected_confident": false,
+    "expected_keywords": [],
+    "article_title": null
+  },
+  {
+    "id": "eval_20",
+    "category": "ungrounded",
+    "question": "What is the internal AWS IAM role ARN used by Brilliant Directories production?",
+    "expected_confident": false,
+    "expected_keywords": [],
+    "article_title": null
+  },
+  {
+    "id": "eval_21",
+    "category": "ungrounded",
+    "question": "How do I configure the SAP S/4HANA ERP live warehouse sync add-on?",
+    "expected_confident": false,
+    "expected_keywords": [],
+    "article_title": null
+  },
+  {
+    "id": "eval_22",
+    "category": "ungrounded",
+    "question": "Can Brilliant Directories print physical NFC membership cards from the admin dashboard?",
+    "expected_confident": false,
+    "expected_keywords": [],
+    "article_title": null
+  },
+  {
+    "id": "eval_23",
+    "category": "ungrounded",
+    "question": "What is the exact 2026 Q4 enterprise SLA penalty schedule for custom contracts?",
+    "expected_confident": false,
+    "expected_keywords": [],
+    "article_title": null
+  },
+  {
+    "id": "eval_24",
+    "category": "ungrounded",
+    "question": "How do I enable Apple Vision Pro spatial 3D directory rendering?",
+    "expected_confident": false,
+    "expected_keywords": [],
+    "article_title": null
+  },
+  {
+    "id": "eval_25",
+    "category": "ungrounded",
+    "question": "Which Kubernetes helm chart version does Brilliant Directories use for multi-region failover?",
+    "expected_confident": false,
+    "expected_keywords": [],
+    "article_title": null
+  }
+]
