@@ -1,0 +1,105 @@
+# agent.md — AI Tech Consultant
+
+> Behavioral rules: see [ai.md](./ai.md).  
+> Locked HTTP API contract: see [CONTRACTS.md](./CONTRACTS.md).
+
+## 1. Project Overview
+**AI Tech Consultant** (`Business Labs_Assignment.pdf`) is a 4-day capstone built as **one connected system** of three independent services that run together with **one command**.
+
+- **Core Rule:** Task 1 is the single source of truth for product knowledge. **Tasks 2 and 3 must call Task 1 over its HTTP API (`TASK1_API_URL`), never copy its code.**
+- **Multi-Chat Rule:** Each task is built in its own dedicated chat and folder. Do not modify files outside your assigned task folder.
+
+---
+
+## 2. Architecture & Data Flow
+
+```text
+  Public Help Center (sitemap.xml + screenshots)
+         │  (polite batch crawl + daily diff + Claude Vision)
+         ▼
+┌──────────────────────────────────────────────────────────┐
+│  Task 1: The Knowledge Brain (Python / FastAPI :8001)    │
+│  • Hybrid/Vector RAG + Image Notes                       │
+│  • "I don't know" → Human Expert Ticket → Re-indexed     │
+└──────────────▲───────────────────────────▲───────────────┘
+               │ HTTP (/api/v1/ask, /search)│
+      ┌────────┴────────┐         ┌────────┴────────┐
+      ▼                 │         ▼                 │
+┌─────────────────────┐ │   ┌───────────────────────────┐
+│ Task 2: Inbox Agent │ │   │ Task 3: Meeting → SOW     │
+│ (TypeScript :3002)  │ │   │ (Python / FastAPI :8003)  │
+│ • Classify & Draft  │ │   │ • Analyst → Fit-Check     │
+│ • Learn from Edits  │ │   │ • Estimator → Proposal    │
+│ • 20-in-a-row Gate  │ │   │ • Follow-up Diff / Quote  │
+└──────────┬──────────┘ │   └─────────────┬─────────────┘
+           ▼            │                 ▼
+   Human Review UI      │         Human Approval UI
+ (send / edit / rewrite)│       (must approve before send)
+```
+
+---
+
+## 3. Folder Structure & Language Boundaries
+
+| Task | Folder | Language & Stack | Port | Calls Task 1? |
+|---|---|---|---|---|
+| **Task 1: Knowledge Brain** | `task-1-knowledge-brain/` | **Python** (async, type hints, FastAPI, Pydantic) | `8001` | N/A (is the API) |
+| **Task 2: Inbox Agent** | `task-2-inbox-agent/` | **TypeScript** (`strict: true`, Node.js/Next.js, Zod) | `3002` | Yes (`TASK1_API_URL`) |
+| **Task 3: Meeting → SOW** | `task-3-meeting-sow/` | **Python** (async, type hints, FastAPI, Pydantic) | `8003` | Yes (`TASK1_API_URL`) |
+
+- **Root Files:** `ai.md`, `agent.md`, `CONTRACTS.md`, `.env.example`, `.gitignore`, `README.md`, `DESIGN.md`, `EVALS.md`, `AI_LOG.md`.
+- **Do NOT mix languages** inside any single task.
+
+---
+
+## 4. AI, Model Routing, Prompts & Eval Rules (Project-Specific)
+
+1. **Claude at the Center:** Every LLM decision must use Claude at its core. Any secondary model (or choice between Claude tiers like Haiku vs. Sonnet) must be justified with **20–30+ evals** measuring **accuracy/quality, cost (USD), and latency (ms)**.
+2. **Structured Outputs & Versioned Prompts:**
+   - All agent outputs must validate against strict schemas (**Pydantic** in Python, **Zod** in TypeScript).
+   - Store system prompts with explicit version IDs (e.g., `v1`, `v2`) so improvements are measurable and reversible.
+3. **Human-in-the-Loop & Safety Gates:**
+   - **Task 1:** Low-confidence queries must return an honest "I don't know" + create a human-expert escalation ticket. Expert answers flow back into memory.
+   - **Task 2:** Track `sent_unchanged`, `edited`, `rewritten`. Enable auto-send only after **20 consecutive unedited drafts** of the same category; revoke automatically if quality drops.
+   - **Task 3:** Nothing (SOW, estimate, proposal, or change order) reaches a client without explicit human approval.
+4. **Retries, Bad Input & Honest Failures:**
+   - Handle malformed inputs, timeouts, and Task 1 API downtime gracefully with bounded retries.
+   - Log real failures, costs, and latencies honestly for `EVALS.md` and `DESIGN.md`.
+
+---
+
+## 5. UI / UX Conventions (Non-Technical Founder Focus)
+- **Simple, clear screens:** No raw JSON dumps or developer jargon in the main UI.
+- **Show trust signals:** Citations/article links (Task 1), draft confidence & auto-send status (Task 2), and product-fit savings + scope diff highlights (Task 3).
+- **One-click actions:** Send/Edit/Rewrite in Task 2; Approve/Reject/Request Changes in Task 3.
+
+---
+
+## 6. Environment Configuration (`.env`)
+*(See `.env.example` — never commit real secrets.)*
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | Primary LLM & Vision API key | *(required)* |
+| `OPENAI_API_KEY` | Optional secondary model/embeddings (only if eval-justified) | `""` |
+| `GEMINI_API_KEY` | Optional secondary model (only if eval-justified) | `""` |
+| `TASK1_PORT` | Port for Task 1 Knowledge Brain | `8001` |
+| `TASK2_PORT` | Port for Task 2 Inbox Agent | `3002` |
+| `TASK3_PORT` | Port for Task 3 Meeting to SOW | `8003` |
+| `TASK1_API_URL` | Base URL Tasks 2 & 3 use to call Task 1 | `http://localhost:8001` |
+
+---
+
+## 7. Per-Task Deliverables Checklist
+
+- **Task 1 (`task-1-knowledge-brain/`):** Polite resumable sitemap crawler + daily diff (add/update/remove) + Claude Vision image indexing + RAG API (`/health`, `/api/v1/ask`, `/api/v1/search`, `/api/v1/escalations/{id}/resolve`) + simple chat/escalation UI + 20–30+ evals.
+- **Task 2 (`task-2-inbox-agent/`):** Strict TS email classifier & drafter calling Task 1 API + follow-up tracker + Human UI (`send`, `edit`, `rewrite`) + versioned, undoable learning loop + 20-in-a-row auto-send & rollback + 50+ realistic test emails + 20–30+ evals.
+- **Task 3 (`task-3-meeting-sow/`):** Multi-agent pipeline (Transcript Analyst → Product-Fit Checker via Task 1 API → Estimator & Scope Writer → Change-Order Diff Agent) + Human Approval UI + 3+ role-played transcripts (incl. 1 follow-up scope change) + 20–30+ evals.
+
+---
+
+## 8. Post-Build Sync (Base Chat Only)
+Once Tasks 1–3 are built in their respective chats, return to the Base Chat to:
+1. Verify all actual file paths, dependency manifests, and test/run commands.
+2. Wire the **one-command launcher** (`docker-compose.yml` or root run script).
+3. Finalize `README.md`, `DESIGN.md`, `EVALS.md`, and `AI_LOG.md`.
