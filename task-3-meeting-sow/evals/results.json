@@ -1,0 +1,315 @@
+{
+  "mock_mode": true,
+  "tiers": [
+    {
+      "tier": "fast",
+      "model": "gemini-3.5-flash-lite",
+      "cases": 24,
+      "passed": 24,
+      "accuracy": 1.0,
+      "avg_latency_ms": 2.6,
+      "total_estimated_cost_usd": 0.00809,
+      "details": [
+        {
+          "id": "eval_01",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.000504
+        },
+        {
+          "id": "eval_02",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.000501
+        },
+        {
+          "id": "eval_03",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.000496
+        },
+        {
+          "id": "eval_04",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.000504
+        },
+        {
+          "id": "eval_05",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.000497
+        },
+        {
+          "id": "eval_06",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.000504
+        },
+        {
+          "id": "eval_07",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.000493
+        },
+        {
+          "id": "eval_08",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.000503
+        },
+        {
+          "id": "eval_09",
+          "passed": true,
+          "latency_ms": 5,
+          "cost_usd": 0.000628
+        },
+        {
+          "id": "eval_10",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.000499
+        },
+        {
+          "id": "eval_11",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.000504
+        },
+        {
+          "id": "eval_12",
+          "passed": true,
+          "latency_ms": 5,
+          "cost_usd": 0.000624
+        },
+        {
+          "id": "eval_13",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000154
+        },
+        {
+          "id": "eval_14",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000155
+        },
+        {
+          "id": "eval_15",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000154
+        },
+        {
+          "id": "eval_16",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000148
+        },
+        {
+          "id": "eval_17",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000154
+        },
+        {
+          "id": "eval_18",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000154
+        },
+        {
+          "id": "eval_19",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000154
+        },
+        {
+          "id": "eval_20",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000148
+        },
+        {
+          "id": "eval_21",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000154
+        },
+        {
+          "id": "eval_22",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000155
+        },
+        {
+          "id": "eval_23",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000155
+        },
+        {
+          "id": "eval_24",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000153
+        }
+      ]
+    },
+    {
+      "tier": "primary",
+      "model": "gemini-4-hydrogen",
+      "cases": 24,
+      "passed": 24,
+      "accuracy": 1.0,
+      "avg_latency_ms": 2.6,
+      "total_estimated_cost_usd": 0.02921,
+      "details": [
+        {
+          "id": "eval_01",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.001766
+        },
+        {
+          "id": "eval_02",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.001762
+        },
+        {
+          "id": "eval_03",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.001741
+        },
+        {
+          "id": "eval_04",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.001768
+        },
+        {
+          "id": "eval_05",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.001749
+        },
+        {
+          "id": "eval_06",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.001766
+        },
+        {
+          "id": "eval_07",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.001735
+        },
+        {
+          "id": "eval_08",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.001765
+        },
+        {
+          "id": "eval_09",
+          "passed": true,
+          "latency_ms": 5,
+          "cost_usd": 0.002145
+        },
+        {
+          "id": "eval_10",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.001753
+        },
+        {
+          "id": "eval_11",
+          "passed": true,
+          "latency_ms": 4,
+          "cost_usd": 0.001773
+        },
+        {
+          "id": "eval_12",
+          "passed": true,
+          "latency_ms": 5,
+          "cost_usd": 0.002131
+        },
+        {
+          "id": "eval_13",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000617
+        },
+        {
+          "id": "eval_14",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000618
+        },
+        {
+          "id": "eval_15",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000615
+        },
+        {
+          "id": "eval_16",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000592
+        },
+        {
+          "id": "eval_17",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000616
+        },
+        {
+          "id": "eval_18",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000616
+        },
+        {
+          "id": "eval_19",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000615
+        },
+        {
+          "id": "eval_20",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000591
+        },
+        {
+          "id": "eval_21",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000618
+        },
+        {
+          "id": "eval_22",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000619
+        },
+        {
+          "id": "eval_23",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000621
+        },
+        {
+          "id": "eval_24",
+          "passed": true,
+          "latency_ms": 1,
+          "cost_usd": 0.000613
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meeting → SOW &amp; Change-Order Studio</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --purple: #7c3aed;
+      --purple-bg: #ede9fe;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.25rem; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #f1f5f9;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+    .dot.ok { background: var(--green); }
+    .dot.warn { background: var(--amber); }
+
+    .layout {
+      max-width: 1320px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.05rem; }
+    .card h3 { margin: 14px 0 8px; font-size: 0.95rem; color: #334155; }
+
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin: 10px 0 4px; color: #334155; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    textarea { min-height: 150px; resize: vertical; }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: background 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-approve { background: var(--green); color: #fff; }
+    .btn-changes { background: var(--amber); color: #fff; }
+    .btn-reject { background: var(--red); color: #fff; }
+    .btn-ghost { background: #f1f5f9; color: var(--text); }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-pending_review { background: var(--amber-bg); color: #92400e; }
+    .badge-approved { background: var(--green-bg); color: #166534; }
+    .badge-rejected { background: var(--red-bg); color: #991b1b; }
+    .badge-changes_requested { background: var(--purple-bg); color: #5b21b6; }
+    .badge-built_in_setting { background: var(--green-bg); color: #166534; }
+    .badge-partial_config { background: var(--amber-bg); color: #92400e; }
+    .badge-custom_code { background: var(--purple-bg); color: #5b21b6; }
+    .badge-unchanged { background: #e2e8f0; color: #334155; }
+    .badge-modified { background: var(--amber-bg); color: #92400e; }
+    .badge-new_in_scope { background: var(--green-bg); color: #166534; }
+    .badge-out_of_scope_extra { background: var(--red-bg); color: #991b1b; }
+    .badge-removed { background: #f1f5f9; color: #64748b; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); }
+    .kpi .value { font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
+    .kpi.highlight { background: #f0fdf4; border-color: #bbf7d0; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: #f8fafc; }
+
+    .project-item {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .project-item.active { border-color: var(--primary); background: #eff6ff; }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .proposal-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      white-space: pre-wrap;
+      font-size: 0.9rem;
+    }
+    .banner {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      background: var(--amber-bg);
+      color: #92400e;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Meeting → Scope of Work &amp; Change-Order Studio</h1>
+      <div class="muted">4-Agent Pipeline • Task 1 Knowledge Brain Product-Fit • Human Approval Gate</div>
+    </div>
+    <div class="status-pill" id="healthPill">
+      <span class="dot" id="healthDot"></span>
+      <span id="healthText">Checking services...</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside>
+      <div class="card">
+        <h2>1. New Discovery Meeting</h2>
+        <label for="sampleSelect">Load Sample Transcript</label>
+        <select id="sampleSelect">
+          <option value="">-- Select a sample transcript --</option>
+        </select>
+
+        <label for="meetingTitle">Meeting Title</label>
+        <input id="meetingTitle" placeholder="e.g. Acme Directory Discovery Call" />
+
+        <label for="clientName">Client Name</label>
+        <input id="clientName" placeholder="e.g. Acme Association" />
+
+        <label for="modelTier">Model Tier</label>
+        <select id="modelTier">
+          <option value="primary">Primary (Balanced Reasoning)</option>
+          <option value="fast">Fast (Low-Latency / Economy)</option>
+        </select>
+
+        <label for="transcriptInput">Meeting Transcript</label>
+        <textarea id="transcriptInput" placeholder="Paste client meeting transcript here..."></textarea>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="analyzeBtn" onclick="analyzeMeeting()">Generate SOW &amp; Estimate</button>
+        </div>
+        <div id="analyzeStatus" class="muted" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Saved Projects</h2>
+        <div id="projectList" class="muted">No projects yet.</div>
+      </div>
+    </aside>
+
+    <section id="workspace">
+      <div class="card">
+        <h2>Welcome</h2>
+        <p class="muted">
+          Load a sample transcript on the left or paste a new client discovery call to run the 4-agent pipeline:
+          <strong>Transcript Analyst → Product-Fit Checker (Task 1) → Estimator &amp; Scope Writer → Human Approval Gate</strong>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let samples = [];
+    let currentProject = null;
+
+    async function init() {
+      await Promise.all([loadHealth(), loadSamples(), loadProjects()]);
+    }
+
+    async function loadHealth() {
+      try {
+        const res = await fetch("/health");
+        const data = await res.json();
+        const dot = document.getElementById("healthDot");
+        const text = document.getElementById("healthText");
+        if (data.task1_reachable) {
+          dot.className = "dot ok";
+          text.textContent = `Task 1 Connected (${data.task1_articles_indexed} articles) • ${data.llm_provider}`;
+        } else {
+          dot.className = "dot warn";
+          text.textContent = `Task 1 Offline (Fallback Mode) • ${data.llm_provider}`;
+        }
+      } catch {
+        document.getElementById("healthText").textContent = "Service status unavailable";
+      }
+    }
+
+    async function loadSamples() {
+      const res = await fetch("/api/v1/sample-transcripts");
+      const data = await res.json();
+      samples = data.transcripts || [];
+      const sel = document.getElementById("sampleSelect");
+      samples.forEach((s, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = s.title;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", () => {
+        const idx = sel.value;
+        if (idx === "") return;
+        const s = samples[Number(idx)];
+        document.getElementById("meetingTitle").value = s.title;
+        document.getElementById("transcriptInput").value = s.content;
+      });
+    }
+
+    async function loadProjects() {
+      const res = await fetch("/api/v1/projects");
+      const projects = await res.json();
+      const listEl = document.getElementById("projectList");
+      if (!projects.length) {
+        listEl.innerHTML = '<div class="muted">No projects yet.</div>';
+        return;
+      }
+      listEl.innerHTML = "";
+      projects.forEach((p) => {
+        const div = document.createElement("div");
+        div.className = "project-item" + (currentProject && currentProject.id === p.id ? " active" : "");
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong>${escapeHtml(p.project_title)}</strong>
+            <span class="badge badge-${p.status}">${p.status.replace(/_/g, " ")}</span>
+          </div>
+          <div class="muted">${escapeHtml(p.client_name)} • ${p.sow.total_hours}h ($${p.sow.estimated_cost_usd.toLocaleString()})</div>
+        `;
+        div.onclick = () => selectProject(p.id);
+        listEl.appendChild(div);
+      });
+      if (!currentProject && projects.length) {
+        renderProject(projects[0]);
+      }
+    }
+
+    async function selectProject(id) {
+      const res = await fetch(`/api/v1/projects/${id}`);
+      const project = await res.json();
+      renderProject(project);
+      await loadProjects();
+    }
+
+    async function analyzeMeeting() {
+      const btn = document.getElementById("analyzeBtn");
+      const status = document.getElementById("analyzeStatus");
+      const transcript = document.getElementById("transcriptInput").value.trim();
+      if (transcript.length < 20) {
+        status.textContent = "Please enter at least 20 characters of transcript.";
+        return;
+      }
+      btn.disabled = true;
+      status.textContent = "Running Transcript Analyst → Product-Fit Checker → Estimator...";
+      try {
+        const res = await fetch("/api/v1/meetings/analyze", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            transcript,
+            meeting_title: document.getElementById("meetingTitle").value.trim() || null,
+            client_name: document.getElementById("clientName").value.trim() || null,
+            model_tier: document.getElementById("modelTier").value,
+          }),
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.detail || "Analysis failed");
+        }
+        const project = await res.json();
+        status.textContent = "Draft SOW ready for human approval.";
+        renderProject(project);
+        await loadProjects();
+      } catch (e) {
+        status.textContent = `Error: ${e.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitReview(decision) {
+      if (!currentProject) return;
+      const notes = document.getElementById("reviewNotes").value.trim();
+      const reviewer = document.getElementById("reviewerName").value.trim() || "Founder / Lead Consultant";
+      const res = await fetch(`/api/v1/projects/${currentProject.id}/review`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ decision, reviewer_name: reviewer, notes }),
+      });
+      const updated = await res.json();
+      renderProject(updated);
+      await loadProjects();
+    }
+
+    async function runFollowUp() {
+      if (!currentProject) return;
+      const btn = document.getElementById("followupBtn");
+      const transcript = document.getElementById("followupTranscript").value.trim();
+      const title = document.getElementById("followupTitle").value.trim() || "Follow-Up Scope Call";
+      const statusEl = document.getElementById("followupStatus");
+      if (transcript.length < 20) {
+        statusEl.textContent = "Please provide a follow-up transcript (20+ chars).";
+        return;
+      }
+      if (btn) btn.disabled = true;
+      statusEl.textContent = "Comparing follow-up against approved SOW...";
+      try {
+        const res = await fetch(`/api/v1/projects/${currentProject.id}/followup`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            followup_transcript: transcript,
+            followup_meeting_title: title,
+            model_tier: document.getElementById("modelTier").value,
+          }),
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.detail || "Change-order generation failed");
+        }
+        const updated = await res.json();
+        renderProject(updated);
+        await loadProjects();
+      } catch (e) {
+        statusEl.textContent = `Error: ${e.message}`;
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function reviewChangeOrder(coId, decision) {
+      if (!currentProject) return;
+      const reviewer = document.getElementById("reviewerName")?.value.trim() || "Founder / Lead Consultant";
+      const res = await fetch(`/api/v1/projects/${currentProject.id}/change-orders/${coId}/review`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ decision, reviewer_name: reviewer, notes: "" }),
+      });
+      const updated = await res.json();
+      renderProject(updated);
+      await loadProjects();
+    }
+
+    async function exportProposal() {
+      if (!currentProject) return;
+      const res = await fetch(`/api/v1/projects/${currentProject.id}/export`);
+      if (!res.ok) {
+        const err = await res.json();
+        alert(err.detail);
+        return;
+      }
+      const md = await res.text();
+      const blob = new Blob([md], { type: "text/markdown" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${currentProject.id}-approved-proposal.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderProject(p) {
+      currentProject = p;
+      const ws = document.getElementById("workspace");
+      const warningsHtml = (p.product_fit.warnings || [])
+        .map((w) => `<div class="banner">${escapeHtml(w)}</div>`)
+        .join("");
+
+      const fitRows = p.product_fit.items.map((item) => `
+        <tr>
+          <td><strong>${escapeHtml(item.requirement_title)}</strong><div class="muted">${escapeHtml(item.bd_settings_path || "N/A")}</div></td>
+          <td><span class="badge badge-${item.fit_type}">${item.fit_type.replace(/_/g, " ")}</span></td>
+          <td>${escapeHtml(item.recommended_approach)}</td>
+          <td><strong>${item.estimated_hours_saved}h</strong></td>
+        </tr>
+      `).join("");
+
+      const taskRows = p.sow.developer_tasks.map((t) => `
+        <tr>
+          <td><code>${escapeHtml(t.id)}</code></td>
+          <td><strong>${escapeHtml(t.title)}</strong><div class="muted">${escapeHtml(t.description)}</div></td>
+          <td>${escapeHtml(t.work_type)}</td>
+          <td>${escapeHtml(t.role)}</td>
+          <td><strong>${t.estimated_hours}h</strong></td>
+        </tr>
+      `).join("");
+
+      const qRows = (p.sow.clarifying_questions || []).map((q) => `
+        <li><strong>${escapeHtml(q.question)}</strong> <span class="muted">(${escapeHtml(q.target_stakeholder)} — ${escapeHtml(q.why_it_matters)})</span></li>
+      `).join("");
+
+      const coHtml = (p.change_orders || []).map((co) => `
+        <div class="card" style="border-left: 4px solid var(--amber);">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>Change Order: ${escapeHtml(co.followup_meeting_title)}</h3>
+            <span class="badge badge-${co.status}">${co.status.replace(/_/g, " ")}</span>
+          </div>
+          <p>${escapeHtml(co.summary)} — <strong>Delta: +${co.net_hours_delta}h</strong> | <strong>Extra Quote: $${co.extra_quote_usd.toLocaleString()}</strong> | Updated Total: $${co.updated_total_cost_usd.toLocaleString()}</p>
+          <table>
+            <thead><tr><th>Change Type</th><th>Item</th><th>Hours</th><th>Extra Quote</th><th>Rationale</th></tr></thead>
+            <tbody>
+              ${co.items.map((i) => `
+                <tr>
+                  <td><span class="badge badge-${i.change_type}">${i.change_type.replace(/_/g, " ")}</span></td>
+                  <td><strong>${escapeHtml(i.title)}</strong><div class="muted">${escapeHtml(i.description)}</div></td>
+                  <td>${i.impact_hours >= 0 ? "+" : ""}${i.impact_hours}h</td>
+                  <td>$${i.extra_cost_usd.toLocaleString()}</td>
+                  <td>${escapeHtml(i.rationale)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+          <div class="btn-row">
+            <button class="btn-approve" onclick="reviewChangeOrder('${co.id}', 'approved')">Approve Change Order</button>
+            <button class="btn-changes" onclick="reviewChangeOrder('${co.id}', 'changes_requested')">Request Changes</button>
+            <button class="btn-reject" onclick="reviewChangeOrder('${co.id}', 'rejected')">Reject</button>
+          </div>
+        </div>
+      `).join("");
+
+      const sampleFollowup = samples.find((s) => s.filename.toLowerCase().includes("followup"));
+
+      ws.innerHTML = `
+        ${warningsHtml}
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h2 style="margin-bottom:4px;">${escapeHtml(p.project_title)}</h2>
+              <div class="muted">Client: ${escapeHtml(p.client_name)} • SOW v${p.sow.version}</div>
+            </div>
+            <span class="badge badge-${p.status}">${p.status.replace(/_/g, " ")}</span>
+          </div>
+
+          <div class="kpi-grid" style="margin-top:14px;">
+            <div class="kpi highlight">
+              <div class="label">Product-Fit Hours Saved</div>
+              <div class="value">${p.product_fit.total_hours_saved} hrs</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Total Estimated Hours</div>
+              <div class="value">${p.sow.total_hours} hrs</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Estimated Investment</div>
+              <div class="value">$${p.sow.estimated_cost_usd.toLocaleString()}</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Timeline</div>
+              <div class="value">${p.sow.estimated_timeline_weeks} wks</div>
+            </div>
+          </div>
+
+          <h3>Human Approval Gate (Required Before Client Delivery)</h3>
+          <div style="display:grid;grid-template-columns:1fr 2fr;gap:10px;">
+            <input id="reviewerName" value="${escapeHtml(p.reviewer_name || "Founder / Lead Consultant")}" placeholder="Reviewer name" />
+            <input id="reviewNotes" value="${escapeHtml(p.review_notes || "")}" placeholder="Approval notes or requested changes..." />
+          </div>
+          <div class="btn-row">
+            <button class="btn-approve" onclick="submitReview('approved')">Approve SOW</button>
+            <button class="btn-changes" onclick="submitReview('changes_requested')">Request Changes</button>
+            <button class="btn-reject" onclick="submitReview('rejected')">Reject</button>
+            <button class="btn-ghost" onclick="exportProposal()">Export Approved Proposal (.md)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Product-Fit Check (Verified via Task 1 Knowledge Brain)</h2>
+          <table>
+            <thead><tr><th>Requirement</th><th>Fit</th><th>Recommended Approach</th><th>Saved</th></tr></thead>
+            <tbody>${fitRows}</tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>Developer Task Breakdown (${p.sow.total_hours} hrs)</h2>
+          <table>
+            <thead><tr><th>ID</th><th>Task</th><th>Type</th><th>Role</th><th>Hours</th></tr></thead>
+            <tbody>${taskRows}</tbody>
+          </table>
+          <h3>Senior-Consultant Clarifying Questions</h3>
+          <ul>${qRows}</ul>
+        </div>
+
+        <div class="card">
+          <h2>Client-Ready Proposal Preview</h2>
+          <div class="proposal-box">${escapeHtml(p.sow.client_proposal_markdown)}</div>
+        </div>
+
+        ${coHtml}
+
+        <div class="card">
+          <h2>Follow-Up Meeting → Scope Diff &amp; Change Order</h2>
+          <p class="muted">Compare a follow-up meeting transcript against SOW v${p.sow.version} to spot scope creep and generate an extra quote.</p>
+          <label for="followupTitle">Follow-Up Meeting Title</label>
+          <input id="followupTitle" value="Follow-Up Scope Alignment Call" />
+          <label for="followupTranscript">Follow-Up Transcript</label>
+          <textarea id="followupTranscript" placeholder="Paste follow-up meeting transcript...">${sampleFollowup ? escapeHtml(sampleFollowup.content) : ""}</textarea>
+          <div class="btn-row">
+            <button class="btn-primary" id="followupBtn" onclick="runFollowUp()">Generate Change-Order Diff</button>
+          </div>
+          <div id="followupStatus" class="muted" style="margin-top:8px;"></div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    init();
+  </script>
+</body>
+</html>
