@@ -34,6 +34,27 @@ export class Task1Client {
     this.timeoutMs = options.timeoutMs ?? 8000;
   }
 
+  private async withHardTimeout<T>(
+    promise: Promise<T>,
+    ms: number,
+    label: string
+  ): Promise<T> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      return await Promise.race([
+        promise,
+        new Promise<never>((_, reject) => {
+          timer = setTimeout(
+            () => reject(new Error(`${label} timed out after ${ms}ms`)),
+            ms
+          );
+        }),
+      ]);
+    } finally {
+      if (timer !== undefined) clearTimeout(timer);
+    }
+  }
+
   private async fetchWithRetry(
     pathname: string,
     init: RequestInit
@@ -43,34 +64,44 @@ export class Task1Client {
 
     for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
       try {
-        const response = await fetch(url, {
-          ...init,
-          signal: AbortSignal.timeout(this.timeoutMs),
-          headers: {
-            "Content-Type": "application/json",
-            ...(init.headers ?? {}),
-          },
-        });
+        return await this.withHardTimeout(
+          (async () => {
+            const response = await fetch(url, {
+              ...init,
+              signal: AbortSignal.timeout(this.timeoutMs),
+              headers: {
+                "Content-Type": "application/json",
+                ...(init.headers ?? {}),
+              },
+            });
 
-        if (!response.ok) {
-          const text = await response.text().catch(() => "");
-          if (response.status >= 500 && attempt < this.maxRetries) {
-            await this.sleep(250 * 2 ** attempt);
-            continue;
-          }
-          throw new Task1UnavailableError(
-            `Task 1 API returned HTTP ${response.status} on ${pathname}: ${text.slice(0, 200)}`
-          );
-        }
+            if (!response.ok) {
+              const text = await response.text().catch(() => "");
+              if (
+                (response.status === 429 || response.status >= 500) &&
+                attempt < this.maxRetries
+              ) {
+                throw new Error(
+                  `RETRYABLE_HTTP_${response.status}:${text.slice(0, 200)}`
+                );
+              }
+              throw new Task1UnavailableError(
+                `Task 1 API returned HTTP ${response.status} on ${pathname}: ${text.slice(0, 200)}`
+              );
+            }
 
-        return (await response.json()) as unknown;
+            return (await response.json()) as unknown;
+          })(),
+          this.timeoutMs + 1000,
+          `Task 1 ${pathname}`
+        );
       } catch (err) {
         lastError = err;
         if (err instanceof Task1UnavailableError) {
           throw err;
         }
         if (attempt < this.maxRetries) {
-          await this.sleep(250 * 2 ** attempt);
+          await this.sleep(Math.min(4000, 250 * 2 ** attempt));
           continue;
         }
       }

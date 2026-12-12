@@ -36,8 +36,10 @@ class Settings(BaseSettings):
     hourly_rate_usd: float = 125.0
     max_concurrent_llm_calls: int = 3
     llm_max_retries: int = 3
+    llm_call_timeout_seconds: float = 60.0
     task1_timeout_seconds: float = 15.0
     task1_max_retries: int = 2
+    sqlite_timeout_seconds: float = 10.0
 
     db_path: str = str(TASK_DIR / "data" / "task3_sow.db")
 

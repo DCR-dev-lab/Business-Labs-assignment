@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 from pathlib import Path
 
@@ -111,7 +112,10 @@ async def index_article_images(
             continue
 
         try:
-            resp = await client.get(img_url, timeout=20.0, follow_redirects=True)
+            resp = await asyncio.wait_for(
+                client.get(img_url, timeout=settings.http_timeout_seconds, follow_redirects=True),
+                timeout=settings.http_timeout_seconds + 5.0,
+            )
             resp.raise_for_status()
             raw_bytes = resp.content
             if len(raw_bytes) < 1024:
@@ -131,11 +135,14 @@ async def index_article_images(
                 f"Context: {article_excerpt}\n\n"
                 "Describe the UI elements, settings, or steps visible in this screenshot."
             )
-            desc = await analyze_screenshot(
-                image_bytes=raw_bytes,
-                media_type=media_type,
-                system_prompt=get_vision_prompt(settings.prompt_version),
-                user_prompt=user_prompt,
+            desc = await asyncio.wait_for(
+                analyze_screenshot(
+                    image_bytes=raw_bytes,
+                    media_type=media_type,
+                    system_prompt=get_vision_prompt(settings.prompt_version),
+                    user_prompt=user_prompt,
+                ),
+                timeout=settings.vision_timeout_seconds + 10.0,
             )
             if desc:
                 await _save_image_record(

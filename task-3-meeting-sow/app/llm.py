@@ -111,7 +111,10 @@ class LLMClient:
                             response_schema=response_schema,
                         )
                     )
-                    parsed, in_tok, out_tok = await asyncio.wait_for(coro, timeout=90.0)
+                    parsed, in_tok, out_tok = await asyncio.wait_for(
+                        coro,
+                        timeout=self.settings.llm_call_timeout_seconds,
+                    )
                     latency_ms = max(1, int((time.perf_counter() - start) * 1000))
                     metrics = LLMMetrics(
                         provider=self.settings.llm_provider,

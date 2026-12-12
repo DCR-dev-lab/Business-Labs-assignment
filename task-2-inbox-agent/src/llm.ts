@@ -258,32 +258,97 @@ export class LlmClient {
     };
   }
 
+  private async withHardTimeout<T>(
+    promise: Promise<T>,
+    ms: number,
+    label: string
+  ): Promise<T> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      return await Promise.race([
+        promise,
+        new Promise<never>((_, reject) => {
+          timer = setTimeout(
+            () => reject(new Error(`${label} timed out after ${ms}ms`)),
+            ms
+          );
+        }),
+      ]);
+    } finally {
+      if (timer !== undefined) clearTimeout(timer);
+    }
+  }
+
   private async fetchJsonWithBackoff(
     url: string,
     init: RequestInit
   ): Promise<unknown> {
     const maxRetries = 3;
+    const requestTimeoutMs = 20000;
+    let lastError: unknown;
+
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
-      const response = await fetch(url, {
-        ...init,
-        signal: AbortSignal.timeout(20000),
-      });
-      if (response.ok) {
-        return (await response.json()) as unknown;
+      try {
+        const result = await this.withHardTimeout(
+          (async () => {
+            const response = await fetch(url, {
+              ...init,
+              signal: AbortSignal.timeout(requestTimeoutMs),
+            });
+            if (response.ok) {
+              return { ok: true as const, data: (await response.json()) as unknown };
+            }
+            const errText = await response.text().catch(() => "");
+            const retryAfterSec = Number(response.headers.get("retry-after") ?? "");
+            return {
+              ok: false as const,
+              status: response.status,
+              errText,
+              retryAfterMs: Number.isFinite(retryAfterSec) && retryAfterSec > 0
+                ? Math.min(10000, retryAfterSec * 1000)
+                : null,
+            };
+          })(),
+          requestTimeoutMs + 2000,
+          "LLM API request"
+        );
+
+        if (result.ok) {
+          return result.data;
+        }
+
+        if (
+          (result.status === 429 || result.status >= 500) &&
+          attempt < maxRetries
+        ) {
+          const delayMs =
+            result.retryAfterMs ?? Math.min(8000, 1000 * 2 ** attempt);
+          await new Promise((r) => setTimeout(r, delayMs));
+          continue;
+        }
+
+        throw new Error(
+          `LLM API error (${result.status}): ${result.errText.slice(0, 250)}`
+        );
+      } catch (err) {
+        lastError = err;
+        const msg = err instanceof Error ? err.message : String(err);
+        // Do not retry non-retryable HTTP 4xx errors (other than 429 handled above)
+        if (msg.startsWith("LLM API error (4")) {
+          throw err;
+        }
+        if (attempt < maxRetries) {
+          await new Promise((r) =>
+            setTimeout(r, Math.min(8000, 1000 * 2 ** attempt))
+          );
+          continue;
+        }
       }
-      const errText = await response.text().catch(() => "");
-      if (
-        (response.status === 429 || response.status >= 500) &&
-        attempt < maxRetries
-      ) {
-        await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
-        continue;
-      }
-      throw new Error(
-        `LLM API error (${response.status}): ${errText.slice(0, 250)}`
-      );
     }
-    throw new Error("LLM API failed after retries");
+
+    throw lastError instanceof Error
+      ? lastError
+      : new Error("LLM API failed after retries");
   }
 
   private generateMockResponse(

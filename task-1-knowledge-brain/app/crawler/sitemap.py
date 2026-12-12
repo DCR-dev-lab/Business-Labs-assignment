@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import asyncio
 from dataclasses import dataclass
 from xml.etree import ElementTree as ET
 
 import httpx
+
+from app.config import settings
 
 
 @dataclass(frozen=True)
@@ -77,7 +80,10 @@ async def fetch_sitemap_entries(
             continue
         visited.add(current)
 
-        resp = await client.get(current, timeout=30.0)
+        resp = await asyncio.wait_for(
+            client.get(current, timeout=settings.http_timeout_seconds),
+            timeout=settings.http_timeout_seconds + 5.0,
+        )
         resp.raise_for_status()
         child_sitemaps, entries = parse_sitemap_xml(resp.text)
         to_visit.extend(child_sitemaps)

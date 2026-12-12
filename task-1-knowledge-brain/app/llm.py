@@ -84,12 +84,18 @@ async def generate_json_answer(
     if provider == "anthropic":
         import anthropic
 
-        client = anthropic.AsyncAnthropic(api_key=settings.anthropic_api_key)
-        msg = await client.messages.create(
-            model=chosen_model,
-            max_tokens=max_tokens,
-            system=system_prompt,
-            messages=[{"role": "user", "content": user_prompt}],
+        client = anthropic.AsyncAnthropic(
+            api_key=settings.anthropic_api_key,
+            timeout=settings.llm_timeout_seconds,
+        )
+        msg = await asyncio.wait_for(
+            client.messages.create(
+                model=chosen_model,
+                max_tokens=max_tokens,
+                system=system_prompt,
+                messages=[{"role": "user", "content": user_prompt}],
+            ),
+            timeout=settings.llm_timeout_seconds + 5.0,
         )
         raw_text = "".join(
             block.text for block in msg.content if getattr(block, "type", "") == "text"
@@ -105,7 +111,7 @@ async def generate_json_answer(
             cost_usd=estimate_cost_usd(chosen_model, in_tok, out_tok),
         )
 
-    # Default: Google AI Studio (google-genai) with bounded exponential backoff for RPM limits
+    # Default: Google AI Studio (google-genai) with hard timeout & bounded backoff
     from google import genai
     from google.genai import types
 
@@ -113,15 +119,18 @@ async def generate_json_answer(
     last_exc: Exception | None = None
     for attempt in range(4):
         try:
-            resp = await client.aio.models.generate_content(
-                model=chosen_model,
-                contents=user_prompt,
-                config=types.GenerateContentConfig(
-                    system_instruction=system_prompt,
-                    temperature=0.0,
-                    max_output_tokens=max_tokens,
-                    response_mime_type="application/json",
+            resp = await asyncio.wait_for(
+                client.aio.models.generate_content(
+                    model=chosen_model,
+                    contents=user_prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=system_prompt,
+                        temperature=0.0,
+                        max_output_tokens=max_tokens,
+                        response_mime_type="application/json",
+                    ),
                 ),
+                timeout=settings.llm_timeout_seconds,
             )
             usage = getattr(resp, "usage_metadata", None)
             in_tok = int(getattr(usage, "prompt_token_count", 0) or 0)
@@ -136,7 +145,10 @@ async def generate_json_answer(
         except Exception as exc:
             last_exc = exc
             msg_lower = str(exc).lower()
-            if ("429" in msg_lower or "resource_exhausted" in msg_lower or "503" in msg_lower) and attempt < 3:
+            is_retryable = isinstance(exc, (asyncio.TimeoutError, OSError)) or any(
+                tok in msg_lower for tok in ("429", "resource_exhausted", "503", "timeout", "temporarily")
+            )
+            if is_retryable and attempt < 3:
                 await asyncio.sleep(2.0 * (2**attempt))
                 continue
             raise
@@ -162,24 +174,30 @@ async def analyze_screenshot(
     if provider == "anthropic":
         import anthropic
 
-        client = anthropic.AsyncAnthropic(api_key=settings.anthropic_api_key)
+        client = anthropic.AsyncAnthropic(
+            api_key=settings.anthropic_api_key,
+            timeout=settings.vision_timeout_seconds,
+        )
         b64 = base64.standard_b64encode(image_bytes).decode("ascii")
-        msg = await client.messages.create(
-            model=chosen_model,
-            max_tokens=220,
-            system=system_prompt,
-            messages=[
-                {
-                    "role": "user",
-                    "content": [
-                        {
-                            "type": "image",
-                            "source": {"type": "base64", "media_type": media_type, "data": b64},
-                        },
-                        {"type": "text", "text": user_prompt},
-                    ],
-                }
-            ],
+        msg = await asyncio.wait_for(
+            client.messages.create(
+                model=chosen_model,
+                max_tokens=220,
+                system=system_prompt,
+                messages=[
+                    {
+                        "role": "user",
+                        "content": [
+                            {
+                                "type": "image",
+                                "source": {"type": "base64", "media_type": media_type, "data": b64},
+                            },
+                            {"type": "text", "text": user_prompt},
+                        ],
+                    }
+                ],
+            ),
+            timeout=settings.vision_timeout_seconds + 5.0,
         )
         return "".join(
             block.text for block in msg.content if getattr(block, "type", "") == "text"
@@ -191,22 +209,28 @@ async def analyze_screenshot(
     client = genai.Client(api_key=settings.gemini_api_key)
     for attempt in range(4):
         try:
-            resp = await client.aio.models.generate_content(
-                model=chosen_model,
-                contents=[
-                    types.Part.from_bytes(data=image_bytes, mime_type=media_type),
-                    user_prompt,
-                ],
-                config=types.GenerateContentConfig(
-                    system_instruction=system_prompt,
-                    temperature=0.1,
-                    max_output_tokens=220,
+            resp = await asyncio.wait_for(
+                client.aio.models.generate_content(
+                    model=chosen_model,
+                    contents=[
+                        types.Part.from_bytes(data=image_bytes, mime_type=media_type),
+                        user_prompt,
+                    ],
+                    config=types.GenerateContentConfig(
+                        system_instruction=system_prompt,
+                        temperature=0.1,
+                        max_output_tokens=220,
+                    ),
                 ),
+                timeout=settings.vision_timeout_seconds,
             )
             return (resp.text or "").strip()
         except Exception as exc:
             msg_lower = str(exc).lower()
-            if ("429" in msg_lower or "resource_exhausted" in msg_lower or "503" in msg_lower) and attempt < 3:
+            is_retryable = isinstance(exc, (asyncio.TimeoutError, OSError)) or any(
+                tok in msg_lower for tok in ("429", "resource_exhausted", "503", "timeout", "temporarily")
+            )
+            if is_retryable and attempt < 3:
                 await asyncio.sleep(2.0 * (2**attempt))
                 continue
             raise

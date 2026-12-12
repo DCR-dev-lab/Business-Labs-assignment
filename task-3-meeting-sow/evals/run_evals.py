@@ -225,81 +225,265 @@ def _mock_task1() -> httpx.MockTransport:
     return httpx.MockTransport(handler)
 
 
-async def evaluate_tier(tier: str, use_mock: bool) -> dict[str, Any]:
-    """Run all 24 eval cases on a given model tier ('fast' vs 'primary')."""
-    settings = Settings(mock_llm=use_mock, task1_max_retries=0)
-    task1 = Task1Client(settings=settings, transport=_mock_task1() if use_mock else None)
-    pipeline = MeetingSOWPipeline(settings=settings, task1_client=task1)
+def _dynamic_case_timeout_s(case: dict[str, Any], tier: str) -> float:
+    """Compute a dynamic per-case failsafe timeout based on task complexity and model tier."""
+    tier_multiplier = 1.75 if tier == "primary" else 1.0
+    if case["type"] == "sow":
+        # SOW runs Analyst + Product-Fit (per req) + Estimator; scale by min_reqs
+        base_s = 65.0 + 15.0 * max(1, int(case.get("min_reqs", 2)))
+    else:
+        # Change-Order runs 1 agent (ChangeOrderDiffAgent)
+        base_s = 40.0
+    return round(base_s * tier_multiplier, 1)
 
-    passed = 0
-    total_latency_ms = 0
-    total_cost_usd = 0.0
-    details: list[dict[str, Any]] = []
 
-    # Baseline SOW for change-order evals
-    _, _, base_sow, _ = await pipeline.generate_sow(
-        transcript="Client: We need Stripe recurring billing and 25-mile ZIP radius search.",
-        client_name="BaselineClient",
+async def _run_single_case(
+    pipeline: MeetingSOWPipeline,
+    base_sow: Any,
+    case: dict[str, Any],
+    tier: str,
+) -> tuple[bool, int, float, int, int]:
+    """Execute one eval case and return (passed, latency_ms, cost_usd, in_tok, out_tok)."""
+    if case["type"] == "sow":
+        analysis, _fit, sow, metrics = await pipeline.generate_sow(
+            transcript=case["transcript"],
+            client_name=case["client"],
+            model_tier=tier,  # type: ignore[arg-type]
+        )
+        lat = sum(m.latency_ms for m in metrics)
+        cost = sum(m.estimated_cost_usd for m in metrics)
+        in_tok = sum(m.input_tokens for m in metrics)
+        out_tok = sum(m.output_tokens for m in metrics)
+        ok = (
+            len(analysis.requirements) >= case["min_reqs"]
+            and sow.total_hours > 0
+            and sow.estimated_cost_usd > 0
+            and len(sow.clarifying_questions) >= 1
+        )
+        return ok, lat, cost, in_tok, out_tok
+
+    co, m = await pipeline.generate_change_order(
+        base_sow=base_sow,
+        followup_transcript=case["followup"],
+        followup_meeting_title=f"{case['client']} Follow-Up",
         model_tier=tier,  # type: ignore[arg-type]
     )
+    ok = (co.extra_quote_usd > 0) == case["expect_extra_quote"] and len(co.items) >= 1
+    return ok, m.latency_ms, m.estimated_cost_usd, m.input_tokens, m.output_tokens
 
-    for case in EVAL_CASES:
-        if case["type"] == "sow":
-            analysis, fit, sow, metrics = await pipeline.generate_sow(
-                transcript=case["transcript"],
-                client_name=case["client"],
-                model_tier=tier,  # type: ignore[arg-type]
-            )
-            lat = sum(m.latency_ms for m in metrics)
-            cost = sum(m.estimated_cost_usd for m in metrics)
-            ok = (
-                len(analysis.requirements) >= case["min_reqs"]
-                and sow.total_hours > 0
-                and sow.estimated_cost_usd > 0
-                and len(sow.clarifying_questions) >= 1
-            )
-        else:
-            co, m = await pipeline.generate_change_order(
-                base_sow=base_sow,
-                followup_transcript=case["followup"],
-                followup_meeting_title=f"{case['client']} Follow-Up",
-                model_tier=tier,  # type: ignore[arg-type]
-            )
-            lat = m.latency_ms
-            cost = m.estimated_cost_usd
-            ok = (co.extra_quote_usd > 0) == case["expect_extra_quote"] and len(co.items) >= 1
 
-        if ok:
-            passed += 1
-        total_latency_ms += lat
-        total_cost_usd += cost
-        details.append({"id": case["id"], "passed": ok, "latency_ms": lat, "cost_usd": round(cost, 6)})
+def _save_results_incremental(
+    out_path: Path,
+    use_mock: bool,
+    existing_by_tier: dict[str, Any],
+) -> None:
+    """Persist evals/results.json atomically after each case."""
+    ordered = [existing_by_tier[k] for k in ("fast", "primary") if k in existing_by_tier]
+    out_path.write_text(
+        json.dumps({"mock_mode": use_mock, "tiers": ordered}, indent=2),
+        encoding="utf-8",
+    )
 
-    model_name = pipeline.llm.resolve_model(tier)  # type: ignore[arg-type]
+
+def _summarize_tier(
+    *,
+    tier: str,
+    model_name: str,
+    task1_reachable: bool,
+    details: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Build tier summary dict from per-case detail records."""
+    total = len(details)
+    passed = sum(1 for d in details if d.get("passed"))
+    total_lat = sum(int(d.get("latency_ms", 0)) for d in details)
+    total_in = sum(int(d.get("input_tokens", 0)) for d in details)
+    total_out = sum(int(d.get("output_tokens", 0)) for d in details)
+    total_cost = sum(float(d.get("cost_usd", 0.0)) for d in details)
     return {
         "tier": tier,
         "model": model_name,
+        "task1_reachable": task1_reachable,
         "cases": len(EVAL_CASES),
+        "completed": total,
         "passed": passed,
         "accuracy": round(passed / len(EVAL_CASES), 3),
-        "avg_latency_ms": round(total_latency_ms / len(EVAL_CASES), 1),
-        "total_estimated_cost_usd": round(total_cost_usd, 5),
+        "avg_latency_ms": round(total_lat / max(1, total), 1),
+        "total_input_tokens": total_in,
+        "total_output_tokens": total_out,
+        "total_estimated_cost_usd": round(total_cost, 5),
         "details": details,
     }
+
+
+async def evaluate_tier(
+    tier: str,
+    use_mock: bool,
+    *,
+    out_path: Path,
+    existing_by_tier: dict[str, Any],
+    fresh: bool = False,
+) -> dict[str, Any]:
+    """Run all 24 eval cases on a given model tier ('fast' vs 'primary') with per-case checkpointing."""
+    settings = Settings(
+        mock_llm=use_mock,
+        task1_max_retries=1,
+        llm_max_retries=1,
+        llm_call_timeout_seconds=45.0,
+        max_concurrent_llm_calls=1 if not use_mock else 3,
+    )
+    task1 = Task1Client(settings=settings, transport=_mock_task1() if use_mock else None)
+    pipeline = MeetingSOWPipeline(settings=settings, task1_client=task1)
+    model_name = pipeline.llm.resolve_model(tier)  # type: ignore[arg-type]
+
+    task1_reachable = False
+    try:
+        h = await task1.health()
+        task1_reachable = h.get("status") == "ok"
+    except Exception:
+        task1_reachable = False
+
+    prior_details: list[dict[str, Any]] = []
+    if not fresh and tier in existing_by_tier:
+        prior_details = list(existing_by_tier[tier].get("details", []))
+    done_by_id: dict[str, dict[str, Any]] = {
+        d["id"]: d for d in prior_details if d.get("passed") or "error" not in d
+    }
+
+    # Baseline SOW for change-order evals (with failsafe + fallback so 429 doesn't abort the tier)
+    base_timeout = 90.0 if tier == "primary" else 60.0
+    try:
+        _, _, base_sow, _ = await asyncio.wait_for(
+            pipeline.generate_sow(
+                transcript="Client: We need Stripe recurring billing and 25-mile ZIP radius search.",
+                client_name="BaselineClient",
+                model_tier=tier,  # type: ignore[arg-type]
+            ),
+            timeout=base_timeout,
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"  [{tier}] Baseline SOW fallback due to: {exc}", flush=True)
+        from app.schemas import SOWDeliverable, SOWPackage
+
+        base_sow = SOWPackage(
+            version=1,
+            project_title="Baseline Directory Launch",
+            client_name="BaselineClient",
+            executive_summary="Stripe recurring billing and 25-mile ZIP radius search.",
+            in_scope_deliverables=[
+                SOWDeliverable(title="Stripe Recurring Billing", description="Monthly/annual Stripe plans."),
+                SOWDeliverable(title="25-Mile ZIP Radius Search", description="Location search filter."),
+            ],
+            total_hours=10.0,
+            hourly_rate_usd=125.0,
+            estimated_cost_usd=1250.0,
+            client_proposal_markdown="# Baseline SOW",
+        )
+
+    details: list[dict[str, Any]] = []
+    for idx, case in enumerate(EVAL_CASES, start=1):
+        if case["id"] in done_by_id:
+            entry = done_by_id[case["id"]]
+            details.append(entry)
+            print(f"  [{tier} {idx}/{len(EVAL_CASES)}] {case['id']} -> CACHED ({'PASS' if entry['passed'] else 'FAIL'})", flush=True)
+            continue
+
+        ok = False
+        lat = 0
+        cost = 0.0
+        in_tok = 0
+        out_tok = 0
+        err_msg: str | None = None
+        case_timeout = _dynamic_case_timeout_s(case, tier)
+        try:
+            ok, lat, cost, in_tok, out_tok = await asyncio.wait_for(
+                _run_single_case(pipeline, base_sow, case, tier),
+                timeout=case_timeout,
+            )
+        except asyncio.TimeoutError:
+            lat = int(case_timeout * 1000)
+            err_msg = f"Dynamic failsafe timeout ({case_timeout}s)"
+            ok = False
+        except Exception as exc:  # noqa: BLE001
+            err_msg = str(exc)
+            ok = False
+
+        entry = {
+            "id": case["id"],
+            "type": case["type"],
+            "timeout_s": case_timeout,
+            "passed": ok,
+            "latency_ms": lat,
+            "input_tokens": in_tok,
+            "output_tokens": out_tok,
+            "cost_usd": round(cost, 6),
+        }
+        if err_msg:
+            entry["error"] = err_msg
+        details.append(entry)
+
+        # Checkpoint incrementally after every single case
+        existing_by_tier[tier] = _summarize_tier(
+            tier=tier,
+            model_name=model_name,
+            task1_reachable=task1_reachable,
+            details=details,
+        )
+        _save_results_incremental(out_path, use_mock, existing_by_tier)
+
+        status_str = "PASS" if ok else f"FAIL ({err_msg or 'assertion'})"
+        print(f"  [{tier} {idx}/{len(EVAL_CASES)}] {case['id']} -> {status_str} ({lat}ms)", flush=True)
+        if not use_mock and tier == "primary":
+            await asyncio.sleep(2.0)
+
+    tier_summary = _summarize_tier(
+        tier=tier,
+        model_name=model_name,
+        task1_reachable=task1_reachable,
+        details=details,
+    )
+    existing_by_tier[tier] = tier_summary
+    _save_results_incremental(out_path, use_mock, existing_by_tier)
+    return tier_summary
 
 
 async def main() -> None:
     parser = argparse.ArgumentParser(description="Run Task 3 24-case model tier evaluation")
     parser.add_argument("--mock", action="store_true", help="Run with MOCK_LLM=true (no API quota used)")
+    parser.add_argument(
+        "--tier",
+        choices=["both", "fast", "primary"],
+        default="both",
+        help="Which model tier(s) to evaluate",
+    )
+    parser.add_argument(
+        "--fresh",
+        action="store_true",
+        help="Ignore existing results.json and run all cases from scratch",
+    )
     args = parser.parse_args()
 
-    fast_res = await evaluate_tier("fast", use_mock=args.mock)
-    primary_res = await evaluate_tier("primary", use_mock=args.mock)
-
-    summary = {"mock_mode": args.mock, "tiers": [fast_res, primary_res]}
     out_path = TASK_DIR / "evals" / "results.json"
-    out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    existing_by_tier: dict[str, Any] = {}
+    if not args.fresh and out_path.exists():
+        try:
+            prev = json.loads(out_path.read_text(encoding="utf-8"))
+            if bool(prev.get("mock_mode")) == bool(args.mock):
+                for t in prev.get("tiers", []):
+                    existing_by_tier[t["tier"]] = t
+        except Exception:
+            existing_by_tier = {}
 
+    tiers_to_run = ["fast", "primary"] if args.tier == "both" else [args.tier]
+    for tier_name in tiers_to_run:
+        await evaluate_tier(
+            tier_name,
+            use_mock=args.mock,
+            out_path=out_path,
+            existing_by_tier=existing_by_tier,
+            fresh=args.fresh,
+        )
+
+    summary = json.loads(out_path.read_text(encoding="utf-8"))
     print("\n=== Task 3 Eval Summary (24 Cases) ===")
     for t in summary["tiers"]:
         print(

@@ -154,7 +154,10 @@ async def _fetch_with_retry(
         for attempt in range(1, max_attempts + 1):
             await asyncio.sleep(settings.crawl_delay_seconds)
             try:
-                resp = await client.get(url, timeout=30.0, follow_redirects=True)
+                resp = await asyncio.wait_for(
+                    client.get(url, timeout=settings.http_timeout_seconds, follow_redirects=True),
+                    timeout=settings.http_timeout_seconds + 5.0,
+                )
                 if resp.status_code in {429, 500, 502, 503, 504}:
                     retry_after = float(resp.headers.get("Retry-After", 2**attempt))
                     if attempt < max_attempts:
@@ -162,7 +165,7 @@ async def _fetch_with_retry(
                         continue
                 resp.raise_for_status()
                 return resp.text
-            except httpx.HTTPError:
+            except (httpx.HTTPError, asyncio.TimeoutError):
                 if attempt >= max_attempts:
                     raise
                 await asyncio.sleep(1.5 * attempt)
@@ -236,8 +239,11 @@ async def run_sync_crawl(
     vector_store = get_vector_store()
 
     headers = {"User-Agent": "KnowledgeBrainBot/1.0 (+polite-rag-indexer)"}
-    async with httpx.AsyncClient(headers=headers) as client:
-        sitemap_entries = await fetch_sitemap_entries(client, settings.sitemap_url, article_only=True)
+    async with httpx.AsyncClient(headers=headers, timeout=settings.http_timeout_seconds) as client:
+        sitemap_entries = await asyncio.wait_for(
+            fetch_sitemap_entries(client, settings.sitemap_url, article_only=True),
+            timeout=45.0,
+        )
         existing = await _load_existing_articles(db_path)
         diff = compute_sitemap_diff(sitemap_entries, existing)
 

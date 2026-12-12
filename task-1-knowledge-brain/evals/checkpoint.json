@@ -1,0 +1,502 @@
+{
+  "gemini-2.5-flash-lite::eval_01": {
+    "id": "eval_01",
+    "category": "payments",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 2608,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_02": {
+    "id": "eval_02",
+    "category": "payments_paraphrase",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 227,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_03": {
+    "id": "eval_03",
+    "category": "search",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 301,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_04": {
+    "id": "eval_04",
+    "category": "search_paraphrase",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 364,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_05": {
+    "id": "eval_05",
+    "category": "members",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 207,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_06": {
+    "id": "eval_06",
+    "category": "members_paraphrase",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 215,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_07": {
+    "id": "eval_07",
+    "category": "seo",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 208,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_08": {
+    "id": "eval_08",
+    "category": "seo_paraphrase",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 382,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_09": {
+    "id": "eval_09",
+    "category": "leads",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 404,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_10": {
+    "id": "eval_10",
+    "category": "leads_paraphrase",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 210,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_11": {
+    "id": "eval_11",
+    "category": "email",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 2073,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_12": {
+    "id": "eval_12",
+    "category": "email_paraphrase",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 234,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_13": {
+    "id": "eval_13",
+    "category": "design_vision",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 218,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_14": {
+    "id": "eval_14",
+    "category": "domains",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 202,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_15": {
+    "id": "eval_15",
+    "category": "import",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 266,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_16": {
+    "id": "eval_16",
+    "category": "api",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 271,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_17": {
+    "id": "eval_17",
+    "category": "coupons",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 407,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_18": {
+    "id": "eval_18",
+    "category": "reviews",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 298,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_19": {
+    "id": "eval_19",
+    "category": "ungrounded",
+    "passed": true,
+    "confident": false,
+    "expected_confident": false,
+    "latency_ms": 240,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_20": {
+    "id": "eval_20",
+    "category": "ungrounded",
+    "passed": true,
+    "confident": false,
+    "expected_confident": false,
+    "latency_ms": 310,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_21": {
+    "id": "eval_21",
+    "category": "ungrounded",
+    "passed": true,
+    "confident": false,
+    "expected_confident": false,
+    "latency_ms": 220,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_22": {
+    "id": "eval_22",
+    "category": "ungrounded",
+    "passed": true,
+    "confident": false,
+    "expected_confident": false,
+    "latency_ms": 1531,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_23": {
+    "id": "eval_23",
+    "category": "ungrounded",
+    "passed": true,
+    "confident": false,
+    "expected_confident": false,
+    "latency_ms": 292,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_24": {
+    "id": "eval_24",
+    "category": "ungrounded",
+    "passed": true,
+    "confident": false,
+    "expected_confident": false,
+    "latency_ms": 299,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash-lite::eval_25": {
+    "id": "eval_25",
+    "category": "ungrounded",
+    "passed": true,
+    "confident": false,
+    "expected_confident": false,
+    "latency_ms": 336,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_01": {
+    "id": "eval_01",
+    "category": "payments",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 1678,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_02": {
+    "id": "eval_02",
+    "category": "payments_paraphrase",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 14609,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_03": {
+    "id": "eval_03",
+    "category": "search",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 14524,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_04": {
+    "id": "eval_04",
+    "category": "search_paraphrase",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 15738,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_05": {
+    "id": "eval_05",
+    "category": "members",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 1104,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_06": {
+    "id": "eval_06",
+    "category": "members_paraphrase",
+    "passed": true,
+    "confident": true,
+    "expected_confident": true,
+    "latency_ms": 1497,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_07": {
+    "id": "eval_07",
+    "category": "seo",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 915,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_08": {
+    "id": "eval_08",
+    "category": "seo_paraphrase",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 980,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_09": {
+    "id": "eval_09",
+    "category": "leads",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 1179,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_10": {
+    "id": "eval_10",
+    "category": "leads_paraphrase",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 14876,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_11": {
+    "id": "eval_11",
+    "category": "email",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 14643,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_12": {
+    "id": "eval_12",
+    "category": "email_paraphrase",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 15147,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_13": {
+    "id": "eval_13",
+    "category": "design_vision",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 871,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_14": {
+    "id": "eval_14",
+    "category": "domains",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 1068,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_15": {
+    "id": "eval_15",
+    "category": "import",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 980,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_16": {
+    "id": "eval_16",
+    "category": "api",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 872,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_17": {
+    "id": "eval_17",
+    "category": "coupons",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 3256,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_18": {
+    "id": "eval_18",
+    "category": "reviews",
+    "passed": false,
+    "confident": false,
+    "expected_confident": true,
+    "latency_ms": 14553,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_19": {
+    "id": "eval_19",
+    "category": "ungrounded",
+    "passed": true,
+    "confident": false,
+    "expected_confident": false,
+    "latency_ms": 14576,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_20": {
+    "id": "eval_20",
+    "category": "ungrounded",
+    "passed": true,
+    "confident": false,
+    "expected_confident": false,
+    "latency_ms": 15025,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_21": {
+    "id": "eval_21",
+    "category": "ungrounded",
+    "passed": true,
+    "confident": false,
+    "expected_confident": false,
+    "latency_ms": 1153,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_22": {
+    "id": "eval_22",
+    "category": "ungrounded",
+    "passed": true,
+    "confident": false,
+    "expected_confident": false,
+    "latency_ms": 871,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_23": {
+    "id": "eval_23",
+    "category": "ungrounded",
+    "passed": true,
+    "confident": false,
+    "expected_confident": false,
+    "latency_ms": 914,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_24": {
+    "id": "eval_24",
+    "category": "ungrounded",
+    "passed": true,
+    "confident": false,
+    "expected_confident": false,
+    "latency_ms": 1186,
+    "cost_usd": 0.0,
+    "error": null
+  },
+  "gemini-2.5-flash::eval_25": {
+    "id": "eval_25",
+    "category": "ungrounded",
+    "passed": true,
+    "confident": false,
+    "expected_confident": false,
+    "latency_ms": 997,
+    "cost_usd": 0.0,
+    "error": null
+  }
+}

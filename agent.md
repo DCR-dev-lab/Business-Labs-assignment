@@ -103,8 +103,8 @@
 
 ---
 
-## 8. Post-Build Sync (Base Chat Only)
-Once Tasks 1–3 are built in their respective chats, return to the Base Chat to:
-1. Verify all actual file paths, dependency manifests, and test/run commands.
-2. Wire the **one-command launcher** (`docker-compose.yml` or root run script).
-3. Finalize `README.md`, `DESIGN.md`, `EVALS.md`, and `AI_LOG.md`.
+## 8. Run, Build & Test Commands (Verified)
+- **One-Command Launch (All 3 Services):** `python start.py` (starts Task 1 `:8001` → waits for `/health` → starts Task 2 `:3002` + Task 3 `:8003`)
+- **Task 1 Tests:** `cd task-1-knowledge-brain` → `$env:MOCK_LLM="true"; python -m pytest -v` (`7 passed`)
+- **Task 2 Typecheck, Build & Tests:** `cd task-2-inbox-agent` → `npm.cmd run typecheck` (`0 errors`), `npm.cmd run build`, `npm.cmd test` (`6 passed`)
+- **Task 3 Tests:** `cd task-3-meeting-sow` → `$env:MOCK_LLM="true"; python -m pytest -v` (`4 passed`)

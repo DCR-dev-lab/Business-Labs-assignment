@@ -37,10 +37,13 @@ class Task1Client:
         ) as client:
             for attempt in range(self.settings.task1_max_retries + 1):
                 try:
-                    resp = await client.request(method, path, json=json_body)
+                    resp = await asyncio.wait_for(
+                        client.request(method, path, json=json_body),
+                        timeout=self.settings.task1_timeout_seconds,
+                    )
                     resp.raise_for_status()
                     return resp.json()
-                except (httpx.HTTPError, ValueError) as exc:
+                except (httpx.HTTPError, ValueError, asyncio.TimeoutError) as exc:
                     last_exc = exc
                     if attempt < self.settings.task1_max_retries:
                         await asyncio.sleep(0.4 * (2**attempt))

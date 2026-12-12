@@ -38,11 +38,14 @@ class Settings(BaseSettings):
     chroma_dir: Path = BASE_DIR / "data" / "chroma"
     images_dir: Path = BASE_DIR / "data" / "images"
 
-    # Crawler settings
+    # Crawler & timeout settings
     sitemap_url: str = "https://support.brilliantdirectories.com/support/sitemap.xml"
     crawl_concurrency: int = 3
     crawl_delay_seconds: float = 0.6
     max_articles: int | None = None
+    http_timeout_seconds: float = 20.0
+    llm_timeout_seconds: float = 30.0
+    vision_timeout_seconds: float = 30.0
 
     # Retrieval & confidence thresholds
     confidence_score_threshold: float = 0.25
