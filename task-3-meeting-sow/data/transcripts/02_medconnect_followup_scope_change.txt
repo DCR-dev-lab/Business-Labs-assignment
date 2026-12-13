@@ -1,0 +1,12 @@
+Meeting: MedConnect Provider Directory — Follow-Up Scope Review
+Date: 2026-12-08
+Attendees: Sarah Chen (Founder, MedConnect), Marcus Lee (VP Partnerships, MedConnect), David Ross (Lead Consultant)
+
+David: Thanks for reviewing the v1 SOW. Let's confirm what's locked in and whether anything changed.
+Sarah: The Stripe recurring billing, 14-day trial, and 1,400-clinic CSV import are all great—no changes there.
+Sarah: One small tweak on the location search: instead of defaulting to 25 miles, let's default to 15 miles for urban ZIP codes, or just 15 miles globally, and add a "Telehealth Available" checkbox filter.
+Marcus: Also, we just signed a partnership with a hospital network! For phase one, they are requiring Okta SAML Single Sign-On (SSO) so their 300 staff clinicians can log in with corporate credentials.
+David: Okay, SAML SSO wasn't in our original discovery call—that would be a custom integration outside the v1 scope.
+Marcus: Understood. In addition, our sales team wants two-way HubSpot CRM sync so every new clinic signup and patient lead automatically creates/updates deals in HubSpot in real time.
+Sarah: Oh, and we'd love a native iOS/Android mobile app with push notifications for clinic owners, if possible, or let us know if that needs a separate quote.
+David: Definitely—Okta SAML SSO, two-way HubSpot CRM sync, and native mobile apps with push notifications are all outside the agreed v1 SOW. I'll prepare a Change Order with exact hours and an extra quote for your review.

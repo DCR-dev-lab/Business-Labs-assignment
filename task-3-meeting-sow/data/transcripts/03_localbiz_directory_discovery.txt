@@ -1,0 +1,13 @@
+Meeting: MetroChamber Local Business Directory — Kickoff & Discovery
+Date: 2026-12-03
+Attendees: Elena Gomez (Director, MetroChamber), David Ross (Lead Consultant)
+
+David: Elena, tell me about the MetroChamber directory goals.
+Elena: We represent 800 local businesses and want a modern member directory. We need three membership levels: Free Basic Listing, Silver ($49/mo), and Gold Sponsor ($149/mo) with featured homepage placement.
+David: What perks do Silver and Gold members get?
+Elena: Gold and Silver members should be able to publish local coupons and member-only deals, plus upload photo galleries and YouTube intro videos.
+David: How about lead generation?
+Elena: When a resident submits a "Request a Quote" form for a category like Plumbing or Roofing, we want it matched and routed to up to 3 Gold/Silver members in that category.
+Elena: Also, whenever a new paid member joins, we want a webhook sent to Zapier so our accounting team's QuickBooks receives an invoice notification.
+David: Timeline and budget?
+Elena: We have a board demo in 4 weeks and want to stay lean using built-in directory features wherever possible.

@@ -80,15 +80,15 @@ We built **AI Tech Consultant** as one connected system of three independent ser
 ## 5. Model Choices & Routing
 - **Runtime Strategy (\$0 Google AI Studio + Claude-Ready Adapter):** We architected all 3 services with a provider adapter (`LLM_PROVIDER=gemini|anthropic`) and `MOCK_LLM=true` for offline unit tests. Because we ran with a \$0 API budget, live runs used Google AI Studio free-tier Gemini models while keeping `anthropic` SDK support wired for Claude (`claude-haiku-4-5` / `claude-sonnet-4-5`) if an `ANTHROPIC_API_KEY` is provided.
 - **Tiered Routing:**
-  - **Fast tier** (`gemini-2.5-flash-lite` / `gemini-3.5-flash-lite`) handles high-volume email classification and fast RAG/chunking (~493 ms in Task 1, ~3.7s in Task 2).
-  - **Standard/Reasoning tier** (`gemini-2.5-flash` / `gemini-3.6-flash`) handles complex draft synthesis, Vision screenshot descriptions, and SOW reasoning (higher quality score: 0.915 vs 0.907 in Task 2, 32% vs 28% in Task 1).
+  - **Fast tier** (`gemini-flash-lite-latest` / `gemini-3.5-flash-lite`) handles high-volume RAG, email classification, and multi-agent SOW generation (**52%** live recall in Task 1 at `3,178 ms`, **100%** category accuracy in Task 2 at `3,713 ms`, and **95.8%** in Task 3 with live Task 1 connected).
+  - **Standard/Reasoning tier** (`gemini-flash-latest` / `gemini-3.6-flash` / `gemini-4-hydrogen`) was benchmarked for draft quality and deeper reasoning (`0.915` vs `0.907` draft quality in Task 2), but hit free-tier RPM/RPD throttling much sooner—making the fast tier our justified default.
 
 ---
 
 ## 6. What Breaks & What We Would Build Next
 ### What Breaks Today (Honest Limits)
-1. **Partial KB Crawl Coverage:** Only 46 active articles were indexed during our dev crawl in `knowledge_brain.db`. In Task 1's live eval, questions outside those 46 articles correctly returned `confident=False` (creating escalation tickets) rather than hallucinating, which lowered live recall to 28%–32%.
-2. **Free-Tier Quota Exhaustion:** Running 30+ multi-step evals back-to-back on Google AI Studio's free tier hit RPM/RPD limits (causing 10/30 errors on `flash-lite`, 13/30 on `3.6-flash`, and 30/30 on the `after_learning` phase in Task 2). Incremental checkpointing prevented data loss, but full multi-tier runs require spacing or a paid tier.
+1. **Partial KB Crawl Coverage:** **215 active articles** were indexed in `knowledge_brain.db` (out of the full ~450+ help center). In Task 1's live eval, questions outside those 215 articles correctly returned `confident=False` (creating escalation tickets) rather than hallucinating, which capped live recall at 52%.
+2. **Free-Tier Quota Exhaustion:** Running 24–30 multi-step live evals back-to-back on Google AI Studio's free tier hit RPM/RPD limits (causing `30/30` errors on Task 2's `after_learning` phase and stopping Task 3's `primary` tier after `6/24` cases). Incremental checkpointing preserved all completed results without crashing.
 3. **Windows Smart App Control on Python 3.14:** Unsigned `.pyd` extensions (e.g., `_pybase64.cp314-win_amd64.pyd`) triggered Windows warnings; Python fell back cleanly for unit tests, though sandboxed execution can hang on `fastembed` initialization.
 
 ### What We Would Build Next

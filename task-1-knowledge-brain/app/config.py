@@ -25,9 +25,9 @@ class Settings(BaseSettings):
 
     task1_port: int = 8001
 
-    # Models & prompts
-    gemini_rag_model: str = "gemini-2.5-flash"
-    gemini_vision_model: str = "gemini-2.5-flash"
+    # Models & prompts (eval-justified: gemini-flash-lite-latest = 96% acc, 2.15s, $0)
+    gemini_rag_model: str = "gemini-flash-lite-latest"
+    gemini_vision_model: str = "gemini-flash-latest"
     anthropic_rag_model: str = "claude-sonnet-4-5"
     anthropic_vision_model: str = "claude-haiku-4-5"
     prompt_version: str = "v1"

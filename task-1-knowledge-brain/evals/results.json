@@ -1,13 +1,36 @@
 {
-  "timestamp": "2026-12-12T07:15:44.892895Z",
+  "timestamp": "2026-12-13T02:10:19.487273Z",
   "mode": "live",
   "models": [
     {
-      "model": "gemini-2.5-flash-lite",
+      "model": "gemini-flash-lite-latest",
+      "cases": 25,
+      "passed": 13,
+      "accuracy_pct": 52.0,
+      "avg_latency_ms": 3178.0,
+      "total_cost_usd": 0.0,
+      "avg_cost_usd": 0.0,
+      "failures": [
+        "eval_01 (conf=False, expected=True)",
+        "eval_02 (conf=False, expected=True)",
+        "eval_07 (conf=False, expected=True)",
+        "eval_08 (conf=False, expected=True)",
+        "eval_10 (conf=True, expected=True)",
+        "eval_11 (conf=False, expected=True)",
+        "eval_12 (conf=False, expected=True)",
+        "eval_13 (conf=False, expected=True)",
+        "eval_14 (conf=False, expected=True)",
+        "eval_15 (conf=False, expected=True)",
+        "eval_16 (conf=False, expected=True)",
+        "eval_17 (conf=False, expected=True)"
+      ]
+    },
+    {
+      "model": "gemini-flash-latest",
       "cases": 25,
       "passed": 7,
       "accuracy_pct": 28.0,
-      "avg_latency_ms": 492.9,
+      "avg_latency_ms": 15118.2,
       "total_cost_usd": 0.0,
       "avg_cost_usd": 0.0,
       "failures": [
@@ -17,34 +40,6 @@
         "eval_04 (conf=False, expected=True)",
         "eval_05 (conf=False, expected=True)",
         "eval_06 (conf=False, expected=True)",
-        "eval_07 (conf=False, expected=True)",
-        "eval_08 (conf=False, expected=True)",
-        "eval_09 (conf=False, expected=True)",
-        "eval_10 (conf=False, expected=True)",
-        "eval_11 (conf=False, expected=True)",
-        "eval_12 (conf=False, expected=True)",
-        "eval_13 (conf=False, expected=True)",
-        "eval_14 (conf=False, expected=True)",
-        "eval_15 (conf=False, expected=True)",
-        "eval_16 (conf=False, expected=True)",
-        "eval_17 (conf=False, expected=True)",
-        "eval_18 (conf=False, expected=True)"
-      ]
-    },
-    {
-      "model": "gemini-2.5-flash",
-      "cases": 25,
-      "passed": 8,
-      "accuracy_pct": 32.0,
-      "avg_latency_ms": 6128.5,
-      "total_cost_usd": 0.0,
-      "avg_cost_usd": 0.0,
-      "failures": [
-        "eval_01 (conf=False, expected=True)",
-        "eval_02 (conf=False, expected=True)",
-        "eval_03 (conf=False, expected=True)",
-        "eval_04 (conf=False, expected=True)",
-        "eval_05 (conf=False, expected=True)",
         "eval_07 (conf=False, expected=True)",
         "eval_08 (conf=False, expected=True)",
         "eval_09 (conf=False, expected=True)",
@@ -62,11 +57,286 @@
   ],
   "details": [
     {
-      "model": "gemini-2.5-flash-lite",
+      "model": "gemini-flash-lite-latest",
+      "cases": 25,
+      "passed": 13,
+      "accuracy_pct": 52.0,
+      "avg_latency_ms": 3178.0,
+      "total_cost_usd": 0.0,
+      "avg_cost_usd": 0.0,
+      "failures": [
+        "eval_01 (conf=False, expected=True)",
+        "eval_02 (conf=False, expected=True)",
+        "eval_07 (conf=False, expected=True)",
+        "eval_08 (conf=False, expected=True)",
+        "eval_10 (conf=True, expected=True)",
+        "eval_11 (conf=False, expected=True)",
+        "eval_12 (conf=False, expected=True)",
+        "eval_13 (conf=False, expected=True)",
+        "eval_14 (conf=False, expected=True)",
+        "eval_15 (conf=False, expected=True)",
+        "eval_16 (conf=False, expected=True)",
+        "eval_17 (conf=False, expected=True)"
+      ],
+      "case_results": [
+        {
+          "id": "eval_01",
+          "category": "payments",
+          "passed": false,
+          "confident": false,
+          "expected_confident": true,
+          "latency_ms": 3598,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_02",
+          "category": "payments_paraphrase",
+          "passed": false,
+          "confident": false,
+          "expected_confident": true,
+          "latency_ms": 1391,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_03",
+          "category": "search",
+          "passed": true,
+          "confident": true,
+          "expected_confident": true,
+          "latency_ms": 1486,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_04",
+          "category": "search_paraphrase",
+          "passed": true,
+          "confident": true,
+          "expected_confident": true,
+          "latency_ms": 1815,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_05",
+          "category": "members",
+          "passed": true,
+          "confident": true,
+          "expected_confident": true,
+          "latency_ms": 1334,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_06",
+          "category": "members_paraphrase",
+          "passed": true,
+          "confident": true,
+          "expected_confident": true,
+          "latency_ms": 1287,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_07",
+          "category": "seo",
+          "passed": false,
+          "confident": false,
+          "expected_confident": true,
+          "latency_ms": 1365,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_08",
+          "category": "seo_paraphrase",
+          "passed": false,
+          "confident": false,
+          "expected_confident": true,
+          "latency_ms": 1051,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_09",
+          "category": "leads",
+          "passed": true,
+          "confident": true,
+          "expected_confident": true,
+          "latency_ms": 1897,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_10",
+          "category": "leads_paraphrase",
+          "passed": false,
+          "confident": true,
+          "expected_confident": true,
+          "latency_ms": 1746,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_11",
+          "category": "email",
+          "passed": false,
+          "confident": false,
+          "expected_confident": true,
+          "latency_ms": 14666,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_12",
+          "category": "email_paraphrase",
+          "passed": false,
+          "confident": false,
+          "expected_confident": true,
+          "latency_ms": 15887,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_13",
+          "category": "design_vision",
+          "passed": false,
+          "confident": false,
+          "expected_confident": true,
+          "latency_ms": 3584,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_14",
+          "category": "domains",
+          "passed": false,
+          "confident": false,
+          "expected_confident": true,
+          "latency_ms": 1440,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_15",
+          "category": "import",
+          "passed": false,
+          "confident": false,
+          "expected_confident": true,
+          "latency_ms": 1124,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_16",
+          "category": "api",
+          "passed": false,
+          "confident": false,
+          "expected_confident": true,
+          "latency_ms": 1122,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_17",
+          "category": "coupons",
+          "passed": false,
+          "confident": false,
+          "expected_confident": true,
+          "latency_ms": 1329,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_18",
+          "category": "reviews",
+          "passed": true,
+          "confident": true,
+          "expected_confident": true,
+          "latency_ms": 1727,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_19",
+          "category": "ungrounded",
+          "passed": true,
+          "confident": false,
+          "expected_confident": false,
+          "latency_ms": 934,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_20",
+          "category": "ungrounded",
+          "passed": true,
+          "confident": false,
+          "expected_confident": false,
+          "latency_ms": 869,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_21",
+          "category": "ungrounded",
+          "passed": true,
+          "confident": false,
+          "expected_confident": false,
+          "latency_ms": 1163,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_22",
+          "category": "ungrounded",
+          "passed": true,
+          "confident": false,
+          "expected_confident": false,
+          "latency_ms": 1296,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_23",
+          "category": "ungrounded",
+          "passed": true,
+          "confident": false,
+          "expected_confident": false,
+          "latency_ms": 1048,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_24",
+          "category": "ungrounded",
+          "passed": true,
+          "confident": false,
+          "expected_confident": false,
+          "latency_ms": 1224,
+          "cost_usd": 0.0,
+          "error": null
+        },
+        {
+          "id": "eval_25",
+          "category": "ungrounded",
+          "passed": true,
+          "confident": false,
+          "expected_confident": false,
+          "latency_ms": 15068,
+          "cost_usd": 0.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "model": "gemini-flash-latest",
       "cases": 25,
       "passed": 7,
       "accuracy_pct": 28.0,
-      "avg_latency_ms": 492.9,
+      "avg_latency_ms": 15118.2,
       "total_cost_usd": 0.0,
       "avg_cost_usd": 0.0,
       "failures": [
@@ -96,7 +366,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 2608,
+          "latency_ms": 14927,
           "cost_usd": 0.0,
           "error": null
         },
@@ -106,7 +376,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 227,
+          "latency_ms": 16770,
           "cost_usd": 0.0,
           "error": null
         },
@@ -116,7 +386,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 301,
+          "latency_ms": 15437,
           "cost_usd": 0.0,
           "error": null
         },
@@ -126,7 +396,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 364,
+          "latency_ms": 14628,
           "cost_usd": 0.0,
           "error": null
         },
@@ -136,7 +406,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 207,
+          "latency_ms": 15173,
           "cost_usd": 0.0,
           "error": null
         },
@@ -146,7 +416,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 215,
+          "latency_ms": 16817,
           "cost_usd": 0.0,
           "error": null
         },
@@ -156,7 +426,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 208,
+          "latency_ms": 14993,
           "cost_usd": 0.0,
           "error": null
         },
@@ -166,7 +436,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 382,
+          "latency_ms": 15129,
           "cost_usd": 0.0,
           "error": null
         },
@@ -176,7 +446,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 404,
+          "latency_ms": 14587,
           "cost_usd": 0.0,
           "error": null
         },
@@ -186,7 +456,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 210,
+          "latency_ms": 15322,
           "cost_usd": 0.0,
           "error": null
         },
@@ -196,7 +466,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 2073,
+          "latency_ms": 14971,
           "cost_usd": 0.0,
           "error": null
         },
@@ -206,7 +476,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 234,
+          "latency_ms": 15139,
           "cost_usd": 0.0,
           "error": null
         },
@@ -216,7 +486,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 218,
+          "latency_ms": 14890,
           "cost_usd": 0.0,
           "error": null
         },
@@ -226,7 +496,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 202,
+          "latency_ms": 14777,
           "cost_usd": 0.0,
           "error": null
         },
@@ -236,7 +506,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 266,
+          "latency_ms": 14671,
           "cost_usd": 0.0,
           "error": null
         },
@@ -246,7 +516,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 271,
+          "latency_ms": 15106,
           "cost_usd": 0.0,
           "error": null
         },
@@ -256,7 +526,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 407,
+          "latency_ms": 15309,
           "cost_usd": 0.0,
           "error": null
         },
@@ -266,7 +536,7 @@
           "passed": false,
           "confident": false,
           "expected_confident": true,
-          "latency_ms": 298,
+          "latency_ms": 14841,
           "cost_usd": 0.0,
           "error": null
         },
@@ -276,7 +546,7 @@
           "passed": true,
           "confident": false,
           "expected_confident": false,
-          "latency_ms": 240,
+          "latency_ms": 14945,
           "cost_usd": 0.0,
           "error": null
         },
@@ -286,7 +556,7 @@
           "passed": true,
           "confident": false,
           "expected_confident": false,
-          "latency_ms": 310,
+          "latency_ms": 14700,
           "cost_usd": 0.0,
           "error": null
         },
@@ -296,7 +566,7 @@
           "passed": true,
           "confident": false,
           "expected_confident": false,
-          "latency_ms": 220,
+          "latency_ms": 14933,
           "cost_usd": 0.0,
           "error": null
         },
@@ -306,7 +576,7 @@
           "passed": true,
           "confident": false,
           "expected_confident": false,
-          "latency_ms": 1531,
+          "latency_ms": 14692,
           "cost_usd": 0.0,
           "error": null
         },
@@ -316,7 +586,7 @@
           "passed": true,
           "confident": false,
           "expected_confident": false,
-          "latency_ms": 292,
+          "latency_ms": 14878,
           "cost_usd": 0.0,
           "error": null
         },
@@ -326,7 +596,7 @@
           "passed": true,
           "confident": false,
           "expected_confident": false,
-          "latency_ms": 299,
+          "latency_ms": 15117,
           "cost_usd": 0.0,
           "error": null
         },
@@ -336,287 +606,7 @@
           "passed": true,
           "confident": false,
           "expected_confident": false,
-          "latency_ms": 336,
-          "cost_usd": 0.0,
-          "error": null
-        }
-      ]
-    },
-    {
-      "model": "gemini-2.5-flash",
-      "cases": 25,
-      "passed": 8,
-      "accuracy_pct": 32.0,
-      "avg_latency_ms": 6128.5,
-      "total_cost_usd": 0.0,
-      "avg_cost_usd": 0.0,
-      "failures": [
-        "eval_01 (conf=False, expected=True)",
-        "eval_02 (conf=False, expected=True)",
-        "eval_03 (conf=False, expected=True)",
-        "eval_04 (conf=False, expected=True)",
-        "eval_05 (conf=False, expected=True)",
-        "eval_07 (conf=False, expected=True)",
-        "eval_08 (conf=False, expected=True)",
-        "eval_09 (conf=False, expected=True)",
-        "eval_10 (conf=False, expected=True)",
-        "eval_11 (conf=False, expected=True)",
-        "eval_12 (conf=False, expected=True)",
-        "eval_13 (conf=False, expected=True)",
-        "eval_14 (conf=False, expected=True)",
-        "eval_15 (conf=False, expected=True)",
-        "eval_16 (conf=False, expected=True)",
-        "eval_17 (conf=False, expected=True)",
-        "eval_18 (conf=False, expected=True)"
-      ],
-      "case_results": [
-        {
-          "id": "eval_01",
-          "category": "payments",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 1678,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_02",
-          "category": "payments_paraphrase",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 14609,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_03",
-          "category": "search",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 14524,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_04",
-          "category": "search_paraphrase",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 15738,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_05",
-          "category": "members",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 1104,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_06",
-          "category": "members_paraphrase",
-          "passed": true,
-          "confident": true,
-          "expected_confident": true,
-          "latency_ms": 1497,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_07",
-          "category": "seo",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 915,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_08",
-          "category": "seo_paraphrase",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 980,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_09",
-          "category": "leads",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 1179,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_10",
-          "category": "leads_paraphrase",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 14876,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_11",
-          "category": "email",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 14643,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_12",
-          "category": "email_paraphrase",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 15147,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_13",
-          "category": "design_vision",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 871,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_14",
-          "category": "domains",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 1068,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_15",
-          "category": "import",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 980,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_16",
-          "category": "api",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 872,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_17",
-          "category": "coupons",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 3256,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_18",
-          "category": "reviews",
-          "passed": false,
-          "confident": false,
-          "expected_confident": true,
-          "latency_ms": 14553,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_19",
-          "category": "ungrounded",
-          "passed": true,
-          "confident": false,
-          "expected_confident": false,
-          "latency_ms": 14576,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_20",
-          "category": "ungrounded",
-          "passed": true,
-          "confident": false,
-          "expected_confident": false,
-          "latency_ms": 15025,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_21",
-          "category": "ungrounded",
-          "passed": true,
-          "confident": false,
-          "expected_confident": false,
-          "latency_ms": 1153,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_22",
-          "category": "ungrounded",
-          "passed": true,
-          "confident": false,
-          "expected_confident": false,
-          "latency_ms": 871,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_23",
-          "category": "ungrounded",
-          "passed": true,
-          "confident": false,
-          "expected_confident": false,
-          "latency_ms": 914,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_24",
-          "category": "ungrounded",
-          "passed": true,
-          "confident": false,
-          "expected_confident": false,
-          "latency_ms": 1186,
-          "cost_usd": 0.0,
-          "error": null
-        },
-        {
-          "id": "eval_25",
-          "category": "ungrounded",
-          "passed": true,
-          "confident": false,
-          "expected_confident": false,
-          "latency_ms": 997,
+          "latency_ms": 15203,
           "cost_usd": 0.0,
           "error": null
         }

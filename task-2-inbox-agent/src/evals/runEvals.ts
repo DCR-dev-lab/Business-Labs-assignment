@@ -196,6 +196,13 @@ async function runModelEval(params: {
         `[${label}] (${idx + 1}/${params.dataset.length}) ${item.id} ERROR: ${errMsg}`
       );
     }
+
+    if (!config.mockLlm) {
+      const paceMs = Number(process.env.EVAL_PACE_MS ?? "2500");
+      if (Number.isFinite(paceMs) && paceMs > 0) {
+        await new Promise((r) => setTimeout(r, paceMs));
+      }
+    }
   }
 
   db.close();

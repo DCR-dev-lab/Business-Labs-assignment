@@ -1,0 +1,16 @@
+Meeting: MedConnect Provider Directory — Discovery Call
+Date: 2026-12-01
+Attendees: Sarah Chen (Founder, MedConnect), David Ross (Lead Consultant)
+
+David: Thanks for joining, Sarah. Walk us through what MedConnect needs to launch in the next 5 weeks.
+Sarah: We're building a national directory of independent physical therapists and sports rehab clinics. First, clinics need monthly and annual membership tiers with automated Stripe recurring payments, including a 14-day free trial on the Pro tier.
+David: Got it. Any special invoicing or proration rules?
+Sarah: Standard Stripe proration on upgrades is fine, and failed payments should trigger automated reminder emails.
+David: How will patients find clinics?
+Sarah: Location search is huge. Visitors should be able to type their city or ZIP code and search clinics within a 25-mile radius by default, with options to expand to 50 or 100 miles. They also want to filter by specialty like ACL rehab, dry needling, or pediatric PT.
+David: Do you already have clinic data?
+Sarah: Yes, we have about 1,400 clinics in a CSV spreadsheet with clinic name, address, phone, website, and specialties. We need that imported cleanly before launch.
+David: Any external systems we need to connect to?
+Sarah: Not for phase one, though we want a clean "Book Consultation" lead form on each profile that emails the clinic directly and logs the lead in the admin dashboard.
+David: Any budget or timeline constraints?
+Sarah: We want to keep custom engineering minimal—if Brilliant Directories already supports these features out of the box, please configure those instead of building from scratch. Target launch is 5 weeks.

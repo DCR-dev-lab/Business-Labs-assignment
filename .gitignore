@@ -26,7 +26,9 @@ out/
 *.db
 *.sqlite
 *.sqlite3
-data/
+task-1-knowledge-brain/data/
+task-2-inbox-agent/data/*.sqlite*
+task-3-meeting-sow/data/*.db
 chroma_db/
 qdrant_storage/
 logs/

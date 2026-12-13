@@ -308,8 +308,8 @@ def main() -> None:
     parser.add_argument(
         "--models",
         nargs="+",
-        default=["gemini-2.5-flash-lite", "gemini-2.5-flash"],
-        help="Models to compare (e.g. gemini-2.5-flash-lite gemini-2.5-flash)",
+        default=["gemini-flash-lite-latest", "gemini-flash-latest"],
+        help="Models to compare (e.g. gemini-flash-lite-latest gemini-flash-latest)",
     )
     parser.add_argument("--live", action="store_true", help="Run against live crawled DB instead of seeded eval DB")
     parser.add_argument("--delay", type=float, default=1.0, help="Delay in seconds between requests for RPM pacing")

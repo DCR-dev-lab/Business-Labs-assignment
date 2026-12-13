@@ -1,0 +1,13 @@
+Meeting: LegalPro Counsel Network — Deep-Dive Discovery
+Date: 2026-12-05
+Attendees: Priya Nair (COO, LegalPro), Tom Vance (CTO, LegalPro), David Ross (Lead Consultant)
+
+David: Thanks for hopping on, Priya and Tom. Let's map out LegalPro's requirements.
+Priya: We're launching a verified attorney & mediator directory across the US and Canada. First, billing needs to support both USD and CAD with Stripe recurring subscriptions and annual-only enterprise firm seats.
+Tom: On top of that, we need an automated Bar License Verification workflow: when an attorney registers, our team must be able to review uploaded bar card PDFs, mark them as "Verified Counsel", and display a verified badge on search cards.
+David: Do you need automated API calls to state bar databases, or manual admin verification?
+Tom: Manual admin approval with a dedicated verification badge is fine for launch, but we need an audit log of who approved each attorney and when.
+Priya: Search needs to support practice area, jurisdiction/state, languages spoken, and hourly consultation fee range.
+Tom: We also want single-page checkout without forcing users through a multi-step wizard, and we need custom JSON-LD schema markup for SEO on every attorney profile page.
+David: Any data migration?
+Priya: Around 600 founding attorneys from an Airtable export. We'd like to launch in 6 weeks and keep costs predictable.
